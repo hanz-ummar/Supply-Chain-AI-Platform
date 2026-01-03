@@ -1,0 +1,84 @@
+name: CI - Tests & Quality
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install UV Package Manager
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+      - name: Install Dependencies
+        run: |
+          uv sync
+
+      - name: Run Unit Tests with Coverage
+        run: |
+          uv run pytest tests/unit/ -v --tb=short --cov=src --cov-report=xml --cov-report=term-missing
+
+      - name: Run Integration Tests
+        run: |
+          uv run pytest tests/integration/ -v --tb=short
+
+      - name: Run E2E Tests
+        run: |
+          uv run pytest tests/e2e/ -v --tb=short
+
+      - name: Upload Coverage Report
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+          fail_ci_if_error: false
+        continue-on-error: true
+
+  quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install UV Package Manager
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+      - name: Install Dependencies
+        run: |
+          uv sync
+
+      - name: Run Ruff Linting
+        run: |
+          uv run ruff check src/ app/ ui/ --select=E9,F63,F7,F82
+
+      - name: Check Code Formatting (Black)
+        run: |
+          uv run black --check src/ app/ ui/ || echo "Formatting suggestions available"
+        continue-on-error: true
+
+      - name: Run Quality Tests
+        run: |
+          uv run pytest tests/unit/test_quality.py -v --tb=short

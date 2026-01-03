@@ -1,0 +1,162 @@
+# ============================================
+# Supply Chain AI Platform - AWS Production Deployment
+# ============================================
+# Full Stack: Streamlit App + ChromaDB + MinIO + Ollama (GPU)
+# Run with: docker-compose -f docker-compose-aws.yml up -d
+# Requirements: NVIDIA Container Toolkit installed on host
+# ============================================
+
+services:
+  # ------------------------------------------
+  # Ollama - LLM Inference (GPU Accelerated)
+  # ------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: supply_chain_ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    # Enable NVIDIA GPU Support
+    deploy:
+      resources:
+        reservations:
+          devices:b
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # Ollama Init - Pull Model automatically
+  # ------------------------------------------
+  ollama-init:
+    image: curlimages/curl:latest
+    container_name: supply_chain_ollama_init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      echo 'Waiting for Ollama service...';
+      sleep 5;
+      echo 'Pulling Llama 3.1:8b model...';
+      curl -X POST http://ollama:11434/api/pull -d '{\"model\": \"llama3.1:8b\"}';
+      echo 'Pulling BGE-M3 embedding model...';
+      curl -X POST http://ollama:11434/api/pull -d '{\"model\": \"bge-m3:567m\"}';
+      echo 'Models pulled successfully!';
+      "
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # ChromaDB - Vector Database
+  # ------------------------------------------
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: supply_chain_chromadb
+    restart: always
+    expose:
+      - "8000"
+    volumes:
+      - chroma_data:/data
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+      - ALLOW_RESET=TRUE
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # MinIO - Object Storage (S3-compatible)
+  # ------------------------------------------
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: supply_chain_minio
+    restart: always
+    expose:
+      - "9000"   # API
+      - "9001"   # Console
+    ports:
+      - "9001:9001" # Expose Console only (API internal)
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # Streamlit Application
+  # ------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: supply_chain_app
+    restart: always
+    ports:
+      - "80:8501" # Map HTTP port 80 to Streamlit
+    depends_on:
+      chromadb:
+        condition: service_started
+      minio:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    environment:
+      # Ollama (Internal Docker Network)
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_LLM_MODEL=llama3.1:8b
+      - OLLAMA_EMBEDDING_MODEL=bge-m3:567m
+      - OLLAMA_REQUEST_TIMEOUT=300
+      - OLLAMA_NUM_CTX=8192
+      # ChromaDB
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      - CHROMA_COLLECTION_NAME=supply_chain_vectors
+      # MinIO
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET_NAME=supply-chain-data
+      - MINIO_SECURE=false
+      # App config
+      - APP_NAME=Supply Chain AI
+      - APP_VERSION=1.0.0
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - supply_chain_network
+
+# ------------------------------------------
+# Persistent Volumes
+# ------------------------------------------
+volumes:
+  chroma_data:
+  minio_data:
+  ollama_storage: # Persist LLM models
+
+# ------------------------------------------
+# Network
+# ------------------------------------------
+networks:
+  supply_chain_network:
+    driver: bridge

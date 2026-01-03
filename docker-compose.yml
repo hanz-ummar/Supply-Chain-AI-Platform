@@ -1,0 +1,108 @@
+# ============================================
+# Supply Chain AI Platform - Full Docker Setup
+# ============================================
+# All services run in Docker containers
+# Run with: docker-compose up -d
+# ============================================
+
+services:
+  # ------------------------------------------
+  # Qdrant - Vector Database with Dashboard UI
+  # API: http://localhost:6333
+  # Dashboard: http://localhost:6333/dashboard
+  # ------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: supply_chain_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API + Dashboard UI
+      - "6334:6334"   # gRPC (optional)
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT__LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:6333/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # PostgreSQL - Relational Database
+  # Port: 5432
+  # ------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: supply_chain_postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"   # Host:Container (5433 to avoid local conflict)
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Pg@3039
+      POSTGRES_DB: supplychain
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supply_chain_network
+
+  # ------------------------------------------
+  # Ollama - Local LLM Server
+  # API: http://localhost:11434
+  # Note: First run requires pulling models
+  # ------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: supply_chain_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU support (NVIDIA)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - supply_chain_network
+
+# ------------------------------------------
+# Persistent Volumes
+# ------------------------------------------
+volumes:
+  qdrant_data:
+    driver: local
+    name: supply_chain_qdrant_data
+  postgres_data:
+    driver: local
+    name: supply_chain_postgres_data
+  ollama_data:
+    driver: local
+    name: supply_chain_ollama_data
+
+# ------------------------------------------
+# Network
+# ------------------------------------------
+networks:
+  supply_chain_network:
+    driver: bridge
+    name: supply_chain_network

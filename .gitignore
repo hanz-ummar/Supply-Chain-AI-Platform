@@ -1,0 +1,72 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.env
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data Files (Root only)
+/data/
+!/data/sample/
+/docker_data/
+/minio_data/
+/chroma_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Lock files (regenerated)
+uv.lock
+
+# Media (large video files)
+# media/
+
+# Temporary debug/audit files
+*_output.txt
+*_results.txt
+*_verification.txt
+*_status.txt
+*_truth*.txt
+*_truth*.json
+audit_*.py
+check_*.py
+debug_*.py
+force_*.py
+nuclear_*.py
+verify_*.py
+test_*_v*.py
+rev_check.csv

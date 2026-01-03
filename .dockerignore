@@ -1,0 +1,81 @@
+# ============================================
+# Supply Chain AI Platform - Docker Ignore
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Build
+build/
+dist/
+*.manifest
+*.spec
+
+# Logs
+*.log
+logs/
+
+# Local config
+.env
+.env.local
+.env.*.local
+
+# Cache
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (large files)
+data/sample/*.csv
+*.csv
+
+# Media (large files)
+media/
+*.mp4
+*.webm
+
+# Documentation
+*.md
+!README.md
+
+# Docker
+docker-compose.yml
+Dockerfile.dev
+
+# UV lock file (rebuilt in container)
+# uv.lock

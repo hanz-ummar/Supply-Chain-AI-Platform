@@ -93,7 +93,7 @@ REM Pull models if needed (safe to run even if already present)
 echo  Checking and pulling Ollama models...
 echo  (This may take a few minutes on first run)
 echo.
-docker exec supply_chain_ollama ollama pull qwen3:8b-q4_K_M
+docker exec supply_chain_ollama ollama pull llama3.1:8b
 docker exec supply_chain_ollama ollama pull bge-m3:567m
 echo.
 echo  [OK] All models ready
@@ -124,7 +124,7 @@ REM Start Streamlit locally (connects to Docker services)
 echo Starting Streamlit application...
 set PYTHONUNBUFFERED=1
 set POSTGRES_PORT=5433
-set OLLAMA_LLM_MODEL=qwen3:8b-q4_K_M
+REM Model is now read from .env file
 uv run streamlit run app/main.py --server.port 8502
 
 pause

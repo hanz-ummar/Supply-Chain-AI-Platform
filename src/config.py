@@ -15,10 +15,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class OllamaSettings(BaseSettings):
     """Ollama LLM and Embedding configuration."""
     
-    model_config = SettingsConfigDict(env_prefix="OLLAMA_")
+    model_config = SettingsConfigDict(
+        env_prefix="OLLAMA_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
     
     base_url: str = Field(default="http://localhost:11434", description="Ollama server URL")
-    llm_model: str = Field(default="llama3.1:8b", description="LLM model name")
+    llm_model: str = Field(default="qwen3:8b-q4_K_M", description="LLM model name")
     embedding_model: str = Field(default="bge-m3:567m", description="Embedding model name")
     request_timeout: int = Field(default=300, description="Request timeout in seconds")
     num_ctx: int = Field(default=8192, description="Context window size - expanded for complex analysis")
@@ -69,7 +74,7 @@ class DataProcessingSettings(BaseSettings):
     """Data processing configuration."""
     
     embedding_batch_size: int = Field(default=10, description="Batch size for embeddings")
-    max_concurrent_requests: int = Field(default=2, description="Max concurrent LLM requests - reduced to avoid RAM issues")
+    max_concurrent_requests: int = Field(default=2, description="Max concurrent LLM requests")
     chunk_size: int = Field(default=512, description="Text chunk size for embedding")
     chunk_overlap: int = Field(default=50, description="Chunk overlap")
 

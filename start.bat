@@ -23,12 +23,12 @@ if errorlevel 1 (
 echo  [OK] Docker is running
 echo.
 
-REM Start Docker services (Qdrant)
+REM Start Docker services (Qdrant only for local mode)
 echo  [STEP 2/4] Starting Docker services...
 echo            - Qdrant (Vector Database) on port 6333
 echo            - PostgreSQL (using local installation on port 5432)
 echo.
-docker-compose up -d
+docker-compose up -d qdrant
 if errorlevel 1 (
     echo.
     echo  [ERROR] Failed to start Docker services!
@@ -37,7 +37,9 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-echo  [OK] Docker services started
+REM Stop Docker Ollama if running (use local Ollama with GPU instead)
+docker stop supply_chain_ollama 2>nul
+echo  [OK] Docker services started (using LOCAL Ollama for speed)
 echo.
 
 REM Wait for services to be ready
@@ -87,6 +89,7 @@ echo  ============================================================
 echo.
 
 set PYTHONUNBUFFERED=1
+REM Model is now read from .env file
 uv run streamlit run app/main.py --server.port 8502
 
 pause

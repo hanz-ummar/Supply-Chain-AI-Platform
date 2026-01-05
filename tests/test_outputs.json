@@ -1,0 +1,2030 @@
+{
+  "generated_at": "2026-01-05T21:14:36.826926",
+  "row_count": 25000,
+  "overview": {
+    "total_rows": 25000,
+    "total_revenue": 19474531930.6,
+    "total_products_sold": 63489254,
+    "unique_products": 24998,
+    "unique_suppliers": 10,
+    "product_types": 8,
+    "total_procurement_value": 25677058514.85,
+    "urgent_items_count": 8410,
+    "savings_opps_count": 5448,
+    "avg_price": 4186.78073,
+    "avg_defect_rate": 0.7371851999999999,
+    "quality_anomalies_count": 1098,
+    "inventory_turnover_ratio": 203794.57,
+    "potential_savings_by_switching_mode": 3283.248999442876,
+    "out_of_stock_items": 3843,
+    "low_stock_items": 8410,
+    "in_stock_items": 16590,
+    "on_order_items": 25000,
+    "in_stock_percentage": 66.36,
+    "critical_low_stock_items": 5584,
+    "overstock_items_count": 4993,
+    "total_overstock_value": 4702874231.199999,
+    "total_inventory_value": 6608604180.1,
+    "inspection_pass_count": 22926,
+    "inspection_fail_count": 767,
+    "inspection_pending_count": 0,
+    "inspection_pass_rate": 91.704,
+    "high_defect_rate_items": 1098,
+    "avg_manufacturing_cost_per_unit": 241.2725263283983,
+    "total_shipping_cost": 9986796.39,
+    "avg_shipping_cost_per_shipment": 399.4718556,
+    "avg_shipping_time": 11.7724,
+    "total_manufacturing_cost": 1683901520.65,
+    "most_expensive_carrier": "Knight Transport",
+    "most_expensive_carrier_avg_cost": 422.19805162102614,
+    "cheapest_carrier": "Maersk Energy",
+    "cheapest_carrier_avg_cost": 358.3465147010241,
+    "shipping_cost_anomalies": 781,
+    "stockout_risk_items": 8410,
+    "volume_leader_vend": "Global Energy Services",
+    "volume_leader_units": 6895229,
+    "volume_leader_revenue": 2007659259.19,
+    "supplier_with_longest_lead_time": "Gulf Coast Equipment",
+    "longest_lead_time_days": 26.795591182364728,
+    "supplier_with_shortest_lead_time": "Australian Mining Supply",
+    "shortest_lead_time_days": 25.608038201352965,
+    "single_source_count": 24996,
+    "total_production_volume": 6979251,
+    "avg_lead_time": 26.1942,
+    "top_selling_product_sku": "SAF-59253f",
+    "top_selling_product_units": 70951,
+    "top_revenue_customer_segment": "Offshore Operators",
+    "top_segment_revenue": 2470686038.01,
+    "top_5_products_by_sales": "SAF-59253f (Safety Gear): 70,951 units; SAF-43c4f9 (Safety Gear): 66,636 units; SAF-151643 (Safety Gear): 64,440 units; SAF-32cab0 (Safety Gear): 63,442 units; SAF-25dd74 (Safety Gear): 61,069 units",
+    "top_5_suppliers_by_revenue": "1. Global Energy Services ($2,007,659,259.19 USD) | 2. North Sea Logistics ($1,974,858,521.52 USD) | 3. Australian Mining Supply ($1,967,902,463.95 USD) | 4. Middle East Procurement ($1,967,631,083.64 USD) | 5. Asia Pacific Drilling ($1,960,257,619.27 USD)",
+    "top_5_suppliers_by_volume": "1. Global Energy Services (6,895,229 units) | 2. Asia Pacific Drilling (6,735,789 units) | 3. Australian Mining Supply (6,681,769 units) | 4. Middle East Procurement (6,433,384 units) | 5. Alberta Field Services (6,333,091 units)",
+    "top_5_routes_by_cost": "Houston -> Aberdeen: $149,498,325.55; Dammam -> Shanghai: $149,008,030.22; Rotterdam -> Singapore: $146,809,609.53; Stavanger -> Aberdeen: $145,943,704.67; Mumbai -> Perth: $145,061,633.41",
+    "bottom_5_suppliers_by_quality": "Nordic Offshore Supply: 0.74% defect rate; Brazilian Energy Partners: 0.74% defect rate; Alberta Field Services: 0.74% defect rate; Texas Oilfield Supplies: 0.74% defect rate; Middle East Procurement: 0.74% defect rate",
+    "shipping_cost_by_carrier": "Baker Hughes Transport: Total $1,286,711.03, Avg $404.24; DB Schenker: Total $1,287,133.40, Avg $414.67; DHL Industrial: Total $1,226,544.13, Avg $403.34; FedEx Freight: Total $1,245,119.20, Avg $393.40; Halliburton Logistics: Total $1,210,081.73, Avg $391.49; Knight Transport: Total $1,341,323.21, Avg $422.20; Maersk Energy: Total $1,084,714.90, Avg $358.35; Schlumberger Shipping: Total $1,305,168.79, Avg $406.34",
+    "revenue_by_product_type": "Electrical Components: $2,488,178,469.75; Chemicals: $2,478,979,935.14; Lubricants: $2,464,900,979.18; Pipes & Tubular: $2,445,694,656.05; Safety Gear: $2,430,802,251.25; Raw Material: $2,429,499,825.68; Valves & Fittings: $2,402,690,420.62; Drilling Equipment: $2,333,785,392.93",
+    "defect_rate_by_supplier": "Nordic Offshore Supply: 0.74%; Brazilian Energy Partners: 0.74%; Alberta Field Services: 0.74%; Texas Oilfield Supplies: 0.74%; Middle East Procurement: 0.74%",
+    "supply_chain_health_score": 67.4,
+    "on_time_delivery_estimate": 96.07586666666667
+  },
+  "forecast": {
+    "sales_by_product_type": {
+      "Chemicals": {
+        "number_of_products_sold": 3911542,
+        "revenue_generated": 2478979935.14,
+        "price": 1047.86
+      },
+      "Drilling Equipment": {
+        "number_of_products_sold": 120877,
+        "revenue_generated": 2333785392.93,
+        "price": 27227.05
+      },
+      "Electrical Components": {
+        "number_of_products_sold": 4874698,
+        "revenue_generated": 2488178469.75,
+        "price": 1005.21
+      },
+      "Lubricants": {
+        "number_of_products_sold": 21743076,
+        "revenue_generated": 2464900979.18,
+        "price": 163.83
+      },
+      "Pipes & Tubular": {
+        "number_of_products_sold": 1621274,
+        "revenue_generated": 2445694656.05,
+        "price": 2607.24
+      },
+      "Raw Material": {
+        "number_of_products_sold": 12000255,
+        "revenue_generated": 2429499825.68,
+        "price": 279.96
+      },
+      "Safety Gear": {
+        "number_of_products_sold": 16468958,
+        "revenue_generated": 2430802251.25,
+        "price": 260.88
+      },
+      "Valves & Fittings": {
+        "number_of_products_sold": 2748574,
+        "revenue_generated": 2402690420.62,
+        "price": 1548.36
+      }
+    },
+    "sales_by_customer": {
+      "Drilling Contractors": {
+        "number_of_products_sold": 7861789,
+        "revenue_generated": 2428192273.58
+      },
+      "Independent Drillers": {
+        "number_of_products_sold": 7604629,
+        "revenue_generated": 2404987019.3
+      },
+      "Offshore Operators": {
+        "number_of_products_sold": 8259039,
+        "revenue_generated": 2470686038.01
+      },
+      "Petrochemical Plants": {
+        "number_of_products_sold": 8036143,
+        "revenue_generated": 2421552732.95
+      },
+      "Pipeline Companies": {
+        "number_of_products_sold": 7693119,
+        "revenue_generated": 2415895773.07
+      },
+      "Refineries": {
+        "number_of_products_sold": 7965961,
+        "revenue_generated": 2458976390.18
+      },
+      "Service Companies": {
+        "number_of_products_sold": 7648376,
+        "revenue_generated": 2415748174.22
+      },
+      "State Oil Co": {
+        "number_of_products_sold": 8420198,
+        "revenue_generated": 2458493529.29
+      }
+    },
+    "top_selling_skus": [
+      {
+        "sku": "SAF-59253f",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 70951,
+        "revenue_generated": 1343528.14
+      },
+      {
+        "sku": "SAF-43c4f9",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 66636,
+        "revenue_generated": 1240828.96
+      },
+      {
+        "sku": "SAF-151643",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 64440,
+        "revenue_generated": 1433661.12
+      },
+      {
+        "sku": "SAF-32cab0",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 63442,
+        "revenue_generated": 1325239.94
+      },
+      {
+        "sku": "SAF-25dd74",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 61069,
+        "revenue_generated": 1263029.06
+      },
+      {
+        "sku": "SAF-70f0c3",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 60013,
+        "revenue_generated": 1421047.83
+      },
+      {
+        "sku": "SAF-4f488e",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 58751,
+        "revenue_generated": 1285413.13
+      },
+      {
+        "sku": "SAF-d6d9d8",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 58260,
+        "revenue_generated": 1336542.66
+      },
+      {
+        "sku": "SAF-322ffe",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 57798,
+        "revenue_generated": 1044005.27
+      },
+      {
+        "sku": "SAF-f151d6",
+        "product_type": "Safety Gear",
+        "number_of_products_sold": 54304,
+        "revenue_generated": 1044428.83
+      }
+    ],
+    "price_statistics": {
+      "min": 20.07,
+      "max": 49995.38,
+      "mean": 4186.78073,
+      "median": 691.755,
+      "std": 9782.715525553316
+    },
+    "total_revenue": 19474531930.6,
+    "total_units_sold": 63489254,
+    "advanced_forecast": {
+      "global_demand_forecast": {
+        "success": true,
+        "target": "number_of_products_sold",
+        "group": "Global",
+        "periods": 30,
+        "last_actual": 98427.0,
+        "mean_forecast": 126644.22,
+        "trend": "decreasing",
+        "forecast_data": [
+          {
+            "ds": "2025-01-01 00:00:00",
+            "yhat": 138132.7323798948,
+            "yhat_lower": 65404.943582767715,
+            "yhat_upper": 216050.20422166467
+          },
+          {
+            "ds": "2025-01-02 00:00:00",
+            "yhat": 129966.1540650455,
+            "yhat_lower": 53539.16136169086,
+            "yhat_upper": 206681.19242490912
+          },
+          {
+            "ds": "2025-01-03 00:00:00",
+            "yhat": 127509.59668768632,
+            "yhat_lower": 52560.513752066545,
+            "yhat_upper": 207994.86755965787
+          },
+          {
+            "ds": "2025-01-04 00:00:00",
+            "yhat": 121669.48085325879,
+            "yhat_lower": 40136.4342336669,
+            "yhat_upper": 201288.6605291493
+          },
+          {
+            "ds": "2025-01-05 00:00:00",
+            "yhat": 133745.53114666545,
+            "yhat_lower": 57944.4432102541,
+            "yhat_upper": 207070.5746376102
+          },
+          {
+            "ds": "2025-01-06 00:00:00",
+            "yhat": 122114.22866184652,
+            "yhat_lower": 42993.129177647665,
+            "yhat_upper": 194239.229633239
+          },
+          {
+            "ds": "2025-01-07 00:00:00",
+            "yhat": 123911.93889848764,
+            "yhat_lower": 43324.42086527089,
+            "yhat_upper": 203970.00585892584
+          },
+          {
+            "ds": "2025-01-08 00:00:00",
+            "yhat": 125273.23373694025,
+            "yhat_lower": 48834.38296668113,
+            "yhat_upper": 194941.93487987178
+          },
+          {
+            "ds": "2025-01-09 00:00:00",
+            "yhat": 119093.00091086383,
+            "yhat_lower": 37691.41723212443,
+            "yhat_upper": 192243.62048064376
+          },
+          {
+            "ds": "2025-01-10 00:00:00",
+            "yhat": 118671.14600969973,
+            "yhat_lower": 45721.091541770504,
+            "yhat_upper": 189780.79189493853
+          },
+          {
+            "ds": "2025-01-11 00:00:00",
+            "yhat": 114873.42454654092,
+            "yhat_lower": 39894.849421890605,
+            "yhat_upper": 195101.6316535518
+          },
+          {
+            "ds": "2025-01-12 00:00:00",
+            "yhat": 128959.31148511186,
+            "yhat_lower": 50545.169740361875,
+            "yhat_upper": 205238.46630445393
+          },
+          {
+            "ds": "2025-01-13 00:00:00",
+            "yhat": 119266.32392589978,
+            "yhat_lower": 40036.969100893286,
+            "yhat_upper": 199085.17510913743
+          },
+          {
+            "ds": "2025-01-14 00:00:00",
+            "yhat": 122893.9861680595,
+            "yhat_lower": 48581.90287732887,
+            "yhat_upper": 202299.96019590725
+          },
+          {
+            "ds": "2025-01-15 00:00:00",
+            "yhat": 125942.93664698693,
+            "yhat_lower": 45854.747723360895,
+            "yhat_upper": 205091.26347321205
+          },
+          {
+            "ds": "2025-01-16 00:00:00",
+            "yhat": 121277.7521743677,
+            "yhat_lower": 41429.645173207995,
+            "yhat_upper": 197235.18169546002
+          },
+          {
+            "ds": "2025-01-17 00:00:00",
+            "yhat": 122172.2781735324,
+            "yhat_lower": 44525.379098519654,
+            "yhat_upper": 201778.4412082379
+          },
+          {
+            "ds": "2025-01-18 00:00:00",
+            "yhat": 119470.98816420314,
+            "yhat_lower": 47538.8637098989,
+            "yhat_upper": 198814.6601722062
+          },
+          {
+            "ds": "2025-01-19 00:00:00",
+            "yhat": 134417.26801303777,
+            "yhat_lower": 57377.8753367404,
+            "yhat_upper": 215725.39855769268
+          },
+          {
+            "ds": "2025-01-20 00:00:00",
+            "yhat": 125338.03147243104,
+            "yhat_lower": 46173.24599841307,
+            "yhat_upper": 200393.55274429097
+          },
+          {
+            "ds": "2025-01-21 00:00:00",
+            "yhat": 129327.84997393054,
+            "yhat_lower": 56025.7913599573,
+            "yhat_upper": 212115.6420052273
+          },
+          {
+            "ds": "2025-01-22 00:00:00",
+            "yhat": 132488.09300803413,
+            "yhat_lower": 54260.23848088421,
+            "yhat_upper": 211741.19940788444
+          },
+          {
+            "ds": "2025-01-23 00:00:00",
+            "yhat": 127689.65451201802,
+            "yhat_lower": 48357.43642515476,
+            "yhat_upper": 203758.88507165285
+          },
+          {
+            "ds": "2025-01-24 00:00:00",
+            "yhat": 128218.0571167739,
+            "yhat_lower": 50565.58290568239,
+            "yhat_upper": 207009.00668599896
+          },
+          {
+            "ds": "2025-01-25 00:00:00",
+            "yhat": 124934.4637525164,
+            "yhat_lower": 51909.34520958894,
+            "yhat_upper": 202156.95138119755
+          },
+          {
+            "ds": "2025-01-26 00:00:00",
+            "yhat": 139103.50130499102,
+            "yhat_lower": 59306.38181478811,
+            "yhat_upper": 217487.99476343294
+          },
+          {
+            "ds": "2025-01-27 00:00:00",
+            "yhat": 129077.31472273305,
+            "yhat_lower": 47873.68932209264,
+            "yhat_upper": 200204.7698301576
+          },
+          {
+            "ds": "2025-01-28 00:00:00",
+            "yhat": 131979.04882452148,
+            "yhat_lower": 53416.38311154937,
+            "yhat_upper": 211049.04090100084
+          },
+          {
+            "ds": "2025-01-29 00:00:00",
+            "yhat": 133941.27046685893,
+            "yhat_lower": 60370.72921494243,
+            "yhat_upper": 214597.03692043183
+          },
+          {
+            "ds": "2025-01-30 00:00:00",
+            "yhat": 127867.92445665412,
+            "yhat_lower": 51428.56920711846,
+            "yhat_upper": 202111.84351034294
+          }
+        ]
+      },
+      "top_category_forecast": {
+        "category": "Lubricants",
+        "forecast": {
+          "success": true,
+          "target": "number_of_products_sold",
+          "group": "product_type=Lubricants",
+          "periods": 30,
+          "last_actual": 27239.0,
+          "mean_forecast": 42336.29,
+          "trend": "decreasing",
+          "forecast_data": [
+            {
+              "ds": "2025-01-01 00:00:00",
+              "yhat": 53082.24503384025,
+              "yhat_lower": -482.9181028747283,
+              "yhat_upper": 110116.0709760543
+            },
+            {
+              "ds": "2025-01-02 00:00:00",
+              "yhat": 43898.87769377304,
+              "yhat_lower": -10296.258205743374,
+              "yhat_upper": 101566.95808517467
+            },
+            {
+              "ds": "2025-01-03 00:00:00",
+              "yhat": 42541.351714786215,
+              "yhat_lower": -16480.378210981737,
+              "yhat_upper": 107592.21612998354
+            },
+            {
+              "ds": "2025-01-04 00:00:00",
+              "yhat": 41304.59952913856,
+              "yhat_lower": -12594.256922424282,
+              "yhat_upper": 96398.7048127948
+            },
+            {
+              "ds": "2025-01-05 00:00:00",
+              "yhat": 51095.438691746414,
+              "yhat_lower": -3804.024832727306,
+              "yhat_upper": 110765.72128490987
+            },
+            {
+              "ds": "2025-01-06 00:00:00",
+              "yhat": 46596.37194613978,
+              "yhat_lower": -15179.3929573112,
+              "yhat_upper": 101932.3363208183
+            },
+            {
+              "ds": "2025-01-07 00:00:00",
+              "yhat": 40495.06619630347,
+              "yhat_lower": -16652.92555142734,
+              "yhat_upper": 97242.96235160956
+            },
+            {
+              "ds": "2025-01-08 00:00:00",
+              "yhat": 48098.31293504567,
+              "yhat_lower": -4539.706733662635,
+              "yhat_upper": 106715.23826547439
+            },
+            {
+              "ds": "2025-01-09 00:00:00",
+              "yhat": 39497.059163586135,
+              "yhat_lower": -15405.61263842528,
+              "yhat_upper": 95145.65240301359
+            },
+            {
+              "ds": "2025-01-10 00:00:00",
+              "yhat": 38722.55289129009,
+              "yhat_lower": -18280.859833728162,
+              "yhat_upper": 95295.29634118697
+            },
+            {
+              "ds": "2025-01-11 00:00:00",
+              "yhat": 38056.00704008542,
+              "yhat_lower": -16042.598086898783,
+              "yhat_upper": 89946.84054108249
+            },
+            {
+              "ds": "2025-01-12 00:00:00",
+              "yhat": 48391.36324479404,
+              "yhat_lower": -4542.250301256305,
+              "yhat_upper": 107380.66470581216
+            },
+            {
+              "ds": "2025-01-13 00:00:00",
+              "yhat": 44399.38608921762,
+              "yhat_lower": -9654.261211250445,
+              "yhat_upper": 100227.34043901127
+            },
+            {
+              "ds": "2025-01-14 00:00:00",
+              "yhat": 38757.402841190386,
+              "yhat_lower": -15175.476857435204,
+              "yhat_upper": 91580.58598849548
+            },
+            {
+              "ds": "2025-01-15 00:00:00",
+              "yhat": 46763.4851336865,
+              "yhat_lower": -11677.904912797825,
+              "yhat_upper": 102080.27449966696
+            },
+            {
+              "ds": "2025-01-16 00:00:00",
+              "yhat": 38501.65657548346,
+              "yhat_lower": -20376.92932987837,
+              "yhat_upper": 94807.2768739291
+            },
+            {
+              "ds": "2025-01-17 00:00:00",
+              "yhat": 37998.16650100997,
+              "yhat_lower": -21740.7191890791,
+              "yhat_upper": 93014.04053524706
+            },
+            {
+              "ds": "2025-01-18 00:00:00",
+              "yhat": 37531.23107370493,
+              "yhat_lower": -16574.31007740877,
+              "yhat_upper": 91954.62675235004
+            },
+            {
+              "ds": "2025-01-19 00:00:00",
+              "yhat": 47993.821949027675,
+              "yhat_lower": -7608.978101336878,
+              "yhat_upper": 105526.56619526006
+            },
+            {
+              "ds": "2025-01-20 00:00:00",
+              "yhat": 44057.733105923995,
+              "yhat_lower": -13632.324377977478,
+              "yhat_upper": 97911.00101525037
+            },
+            {
+              "ds": "2025-01-21 00:00:00",
+              "yhat": 38403.2423174696,
+              "yhat_lower": -19623.1371674744,
+              "yhat_upper": 92848.67719773375
+            },
+            {
+              "ds": "2025-01-22 00:00:00",
+              "yhat": 46333.16641673916,
+              "yhat_lower": -6011.438589465832,
+              "yhat_upper": 100503.90445290497
+            },
+            {
+              "ds": "2025-01-23 00:00:00",
+              "yhat": 37937.89826484927,
+              "yhat_lower": -15941.214620002725,
+              "yhat_upper": 95370.64688410934
+            },
+            {
+              "ds": "2025-01-24 00:00:00",
+              "yhat": 37251.4706649024,
+              "yhat_lower": -17741.566706245387,
+              "yhat_upper": 94593.18799914705
+            },
+            {
+              "ds": "2025-01-25 00:00:00",
+              "yhat": 36561.054439097396,
+              "yhat_lower": -19639.9985803229,
+              "yhat_upper": 91488.6877408198
+            },
+            {
+              "ds": "2025-01-26 00:00:00",
+              "yhat": 46769.47768440171,
+              "yhat_lower": -13395.928485704868,
+              "yhat_upper": 104510.17463223342
+            },
+            {
+              "ds": "2025-01-27 00:00:00",
+              "yhat": 42559.0042453294,
+              "yhat_lower": -10616.167386642575,
+              "yhat_upper": 101039.2884402468
+            },
+            {
+              "ds": "2025-01-28 00:00:00",
+              "yhat": 36620.69572935319,
+              "yhat_lower": -20647.639594754197,
+              "yhat_upper": 91236.90935699611
+            },
+            {
+              "ds": "2025-01-29 00:00:00",
+              "yhat": 44268.16428443976,
+              "yhat_lower": -11626.869022758015,
+              "yhat_upper": 96808.11325100981
+            },
+            {
+              "ds": "2025-01-30 00:00:00",
+              "yhat": 35602.312109473154,
+              "yhat_lower": -18841.06276098053,
+              "yhat_upper": 90893.09924893935
+            }
+          ]
+        }
+      },
+      "forecast_period": "30 Days",
+      "model_used": "Facebook Prophet"
+    }
+  },
+  "inventory": {
+    "stock_status": {
+      "In Stock": 14976,
+      "Low Stock": 3814,
+      "Out of Stock": 3713,
+      "On Order": 2497
+    },
+    "stock_by_product_type": {
+      "Chemicals": {
+        "total_stock": 492926,
+        "avg_stock": 156.34,
+        "total_orders": 342506,
+        "avg_lead_time": 14.03
+      },
+      "Drilling Equipment": {
+        "total_stock": 152453,
+        "avg_stock": 49.9,
+        "total_orders": 31338,
+        "avg_lead_time": 60.29
+      },
+      "Electrical Components": {
+        "total_stock": 617012,
+        "avg_stock": 194.03,
+        "total_orders": 428607,
+        "avg_lead_time": 20.07
+      },
+      "Lubricants": {
+        "total_stock": 2510222,
+        "avg_stock": 781.03,
+        "total_orders": 1900712,
+        "avg_lead_time": 8.56
+      },
+      "Pipes & Tubular": {
+        "total_stock": 267207,
+        "avg_stock": 86.34,
+        "total_orders": 142750,
+        "avg_lead_time": 40.21
+      },
+      "Raw Material": {
+        "total_stock": 1451982,
+        "avg_stock": 471.73,
+        "total_orders": 1046048,
+        "avg_lead_time": 29.43
+      },
+      "Safety Gear": {
+        "total_stock": 1928690,
+        "avg_stock": 604.79,
+        "total_orders": 1440029,
+        "avg_lead_time": 9.57
+      },
+      "Valves & Fittings": {
+        "total_stock": 367897,
+        "avg_stock": 121.18,
+        "total_orders": 242350,
+        "avg_lead_time": 29.49
+      }
+    },
+    "low_stock_items": [
+      {
+        "sku": "SAF-4fc390",
+        "product_type": "Safety Gear",
+        "stock_levels": 3,
+        "order_quantities": 165,
+        "lead_times": 10
+      },
+      {
+        "sku": "VAL-c88791",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 1,
+        "order_quantities": 100,
+        "lead_times": 21
+      },
+      {
+        "sku": "VAL-79751d",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 29,
+        "order_quantities": 14,
+        "lead_times": 33
+      },
+      {
+        "sku": "LUB-9b703b",
+        "product_type": "Lubricants",
+        "stock_levels": 8,
+        "order_quantities": 250,
+        "lead_times": 3
+      },
+      {
+        "sku": "SAF-11f642",
+        "product_type": "Safety Gear",
+        "stock_levels": 0,
+        "order_quantities": 28,
+        "lead_times": 11
+      },
+      {
+        "sku": "VAL-a0ea44",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 17,
+        "order_quantities": 27,
+        "lead_times": 19
+      },
+      {
+        "sku": "LUB-1e43b2",
+        "product_type": "Lubricants",
+        "stock_levels": 0,
+        "order_quantities": 35,
+        "lead_times": 4
+      },
+      {
+        "sku": "RAW-12b97f",
+        "product_type": "Raw Material",
+        "stock_levels": 20,
+        "order_quantities": 436,
+        "lead_times": 45
+      },
+      {
+        "sku": "CHM-28f811",
+        "product_type": "Chemicals",
+        "stock_levels": 0,
+        "order_quantities": 10,
+        "lead_times": 8
+      },
+      {
+        "sku": "DRL-fa83d7",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 8,
+        "order_quantities": 10,
+        "lead_times": 66
+      },
+      {
+        "sku": "VAL-a348d1",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 1,
+        "order_quantities": 14,
+        "lead_times": 23
+      },
+      {
+        "sku": "RAW-178b95",
+        "product_type": "Raw Material",
+        "stock_levels": 0,
+        "order_quantities": 67,
+        "lead_times": 45
+      },
+      {
+        "sku": "DRL-871d00",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 5,
+        "order_quantities": 10,
+        "lead_times": 37
+      },
+      {
+        "sku": "ELC-4ae243",
+        "product_type": "Electrical Components",
+        "stock_levels": 0,
+        "order_quantities": 32,
+        "lead_times": 11
+      },
+      {
+        "sku": "RAW-4ad137",
+        "product_type": "Raw Material",
+        "stock_levels": 0,
+        "order_quantities": 13,
+        "lead_times": 43
+      },
+      {
+        "sku": "SAF-266426",
+        "product_type": "Safety Gear",
+        "stock_levels": 11,
+        "order_quantities": 300,
+        "lead_times": 10
+      },
+      {
+        "sku": "VAL-8b188b",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 0,
+        "order_quantities": 33,
+        "lead_times": 39
+      },
+      {
+        "sku": "LUB-bb7b66",
+        "product_type": "Lubricants",
+        "stock_levels": 3,
+        "order_quantities": 616,
+        "lead_times": 11
+      },
+      {
+        "sku": "PIP-de57fb",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 20,
+        "order_quantities": 10,
+        "lead_times": 51
+      },
+      {
+        "sku": "PIP-b39477",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 18,
+        "order_quantities": 39,
+        "lead_times": 28
+      }
+    ],
+    "low_stock_items_count": 4399,
+    "overstock_items": [
+      {
+        "sku": "CHM-cbf95f",
+        "product_type": "Chemicals",
+        "stock_levels": 1166,
+        "order_quantities": 376,
+        "lead_times": 8
+      },
+      {
+        "sku": "RAW-7399fd",
+        "product_type": "Raw Material",
+        "stock_levels": 2304,
+        "order_quantities": 620,
+        "lead_times": 20
+      },
+      {
+        "sku": "LUB-eee8c0",
+        "product_type": "Lubricants",
+        "stock_levels": 6177,
+        "order_quantities": 1570,
+        "lead_times": 8
+      },
+      {
+        "sku": "VAL-074398",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 124,
+        "order_quantities": 40,
+        "lead_times": 30
+      },
+      {
+        "sku": "CHM-45d3e0",
+        "product_type": "Chemicals",
+        "stock_levels": 92,
+        "order_quantities": 15,
+        "lead_times": 12
+      },
+      {
+        "sku": "PIP-c2c2f2",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 96,
+        "order_quantities": 17,
+        "lead_times": 47
+      },
+      {
+        "sku": "VAL-3d5a62",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 258,
+        "order_quantities": 81,
+        "lead_times": 16
+      },
+      {
+        "sku": "PIP-131d2c",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 120,
+        "order_quantities": 36,
+        "lead_times": 30
+      },
+      {
+        "sku": "DRL-967ceb",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 64,
+        "order_quantities": 10,
+        "lead_times": 77
+      },
+      {
+        "sku": "PIP-5dd596",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 101,
+        "order_quantities": 33,
+        "lead_times": 39
+      },
+      {
+        "sku": "VAL-fece4c",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 151,
+        "order_quantities": 42,
+        "lead_times": 23
+      },
+      {
+        "sku": "DRL-b3a400",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 88,
+        "order_quantities": 10,
+        "lead_times": 39
+      },
+      {
+        "sku": "PIP-60a238",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 95,
+        "order_quantities": 26,
+        "lead_times": 57
+      },
+      {
+        "sku": "SAF-b0e0e1",
+        "product_type": "Safety Gear",
+        "stock_levels": 514,
+        "order_quantities": 170,
+        "lead_times": 6
+      },
+      {
+        "sku": "DRL-12595f",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 58,
+        "order_quantities": 10,
+        "lead_times": 62
+      },
+      {
+        "sku": "VAL-6a22d1",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 97,
+        "order_quantities": 21,
+        "lead_times": 23
+      },
+      {
+        "sku": "RAW-062d13",
+        "product_type": "Raw Material",
+        "stock_levels": 481,
+        "order_quantities": 152,
+        "lead_times": 42
+      },
+      {
+        "sku": "DRL-b716ce",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 84,
+        "order_quantities": 10,
+        "lead_times": 48
+      },
+      {
+        "sku": "DRL-105c1b",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 45,
+        "order_quantities": 10,
+        "lead_times": 38
+      },
+      {
+        "sku": "DRL-0cf0d7",
+        "product_type": "Drilling Equipment",
+        "stock_levels": 90,
+        "order_quantities": 10,
+        "lead_times": 77
+      }
+    ],
+    "overstock_items_count": 1972,
+    "items_needing_reorder": [
+      {
+        "sku": "CHM-cbf95f",
+        "product_type": "Chemicals",
+        "stock_levels": 1166,
+        "lead_times": 8
+      },
+      {
+        "sku": "ELC-3bc294",
+        "product_type": "Electrical Components",
+        "stock_levels": 154,
+        "lead_times": 12
+      },
+      {
+        "sku": "SAF-1e5eb6",
+        "product_type": "Safety Gear",
+        "stock_levels": 90,
+        "lead_times": 8
+      },
+      {
+        "sku": "SAF-4fc390",
+        "product_type": "Safety Gear",
+        "stock_levels": 3,
+        "lead_times": 10
+      },
+      {
+        "sku": "VAL-c88791",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 1,
+        "lead_times": 21
+      },
+      {
+        "sku": "VAL-1c79dc",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 562,
+        "lead_times": 25
+      },
+      {
+        "sku": "PIP-57c0b6",
+        "product_type": "Pipes & Tubular",
+        "stock_levels": 71,
+        "lead_times": 52
+      },
+      {
+        "sku": "VAL-bd5f4c",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 54,
+        "lead_times": 35
+      },
+      {
+        "sku": "LUB-719d50",
+        "product_type": "Lubricants",
+        "stock_levels": 447,
+        "lead_times": 13
+      },
+      {
+        "sku": "RAW-7399fd",
+        "product_type": "Raw Material",
+        "stock_levels": 2304,
+        "lead_times": 20
+      },
+      {
+        "sku": "LUB-eee8c0",
+        "product_type": "Lubricants",
+        "stock_levels": 6177,
+        "lead_times": 8
+      },
+      {
+        "sku": "CHM-c135c5",
+        "product_type": "Chemicals",
+        "stock_levels": 154,
+        "lead_times": 17
+      },
+      {
+        "sku": "VAL-79751d",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 29,
+        "lead_times": 33
+      },
+      {
+        "sku": "LUB-9b703b",
+        "product_type": "Lubricants",
+        "stock_levels": 8,
+        "lead_times": 3
+      },
+      {
+        "sku": "ELC-74013a",
+        "product_type": "Electrical Components",
+        "stock_levels": 782,
+        "lead_times": 16
+      },
+      {
+        "sku": "SAF-c7c1c3",
+        "product_type": "Safety Gear",
+        "stock_levels": 31,
+        "lead_times": 8
+      },
+      {
+        "sku": "VAL-074398",
+        "product_type": "Valves & Fittings",
+        "stock_levels": 124,
+        "lead_times": 30
+      },
+      {
+        "sku": "SAF-100705",
+        "product_type": "Safety Gear",
+        "stock_levels": 1326,
+        "lead_times": 10
+      },
+      {
+        "sku": "ELC-74de97",
+        "product_type": "Electrical Components",
+        "stock_levels": 132,
+        "lead_times": 24
+      },
+      {
+        "sku": "SAF-11f642",
+        "product_type": "Safety Gear",
+        "stock_levels": 0,
+        "lead_times": 11
+      }
+    ],
+    "total_inventory_value": 6608604180.1,
+    "avg_lead_time": 26.1942
+  },
+  "supplier": {
+    "supplier_metrics": {
+      "Australian Mining Supply": {
+        "lead_times": 25.61,
+        "defect_rates": 0.73,
+        "manufacturing_costs": 163688080.36,
+        "number_of_products_sold": 6681769,
+        "revenue_generated": 1967902463.95,
+        "product_count": 2513,
+        "lead_time_score": 4.4,
+        "quality_score": 1.4,
+        "overall_score": 2.9
+      },
+      "Asia Pacific Drilling": {
+        "lead_times": 26.17,
+        "defect_rates": 0.73,
+        "manufacturing_costs": 172360512.11,
+        "number_of_products_sold": 6735789,
+        "revenue_generated": 1960257619.27,
+        "product_count": 2508,
+        "lead_time_score": 2.4,
+        "quality_score": 1.4,
+        "overall_score": 1.9
+      },
+      "Global Energy Services": {
+        "lead_times": 26.26,
+        "defect_rates": 0.73,
+        "manufacturing_costs": 169821170.05,
+        "number_of_products_sold": 6895229,
+        "revenue_generated": 2007659259.19,
+        "product_count": 2544,
+        "lead_time_score": 2.0,
+        "quality_score": 1.4,
+        "overall_score": 1.7
+      },
+      "Alberta Field Services": {
+        "lead_times": 25.91,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 169699245.37,
+        "number_of_products_sold": 6333091,
+        "revenue_generated": 1943998846.74,
+        "product_count": 2567,
+        "lead_time_score": 3.3,
+        "quality_score": 0.0,
+        "overall_score": 1.6
+      },
+      "Brazilian Energy Partners": {
+        "lead_times": 26.0,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 170639526.59,
+        "number_of_products_sold": 6190376,
+        "revenue_generated": 1921621439.07,
+        "product_count": 2449,
+        "lead_time_score": 3.0,
+        "quality_score": 0.0,
+        "overall_score": 1.5
+      },
+      "Nordic Offshore Supply": {
+        "lead_times": 26.15,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 170001233.53,
+        "number_of_products_sold": 6038383,
+        "revenue_generated": 1935962923.99,
+        "product_count": 2433,
+        "lead_time_score": 2.4,
+        "quality_score": 0.0,
+        "overall_score": 1.2
+      },
+      "North Sea Logistics": {
+        "lead_times": 26.21,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 172494899.32,
+        "number_of_products_sold": 6249609,
+        "revenue_generated": 1974858521.52,
+        "product_count": 2521,
+        "lead_time_score": 2.2,
+        "quality_score": 0.0,
+        "overall_score": 1.1
+      },
+      "Middle East Procurement": {
+        "lead_times": 26.38,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 169794416.0,
+        "number_of_products_sold": 6433384,
+        "revenue_generated": 1967631083.64,
+        "product_count": 2566,
+        "lead_time_score": 1.6,
+        "quality_score": 0.0,
+        "overall_score": 0.8
+      },
+      "Texas Oilfield Supplies": {
+        "lead_times": 26.47,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 157971242.32,
+        "number_of_products_sold": 5926583,
+        "revenue_generated": 1871811222.7,
+        "product_count": 2404,
+        "lead_time_score": 1.2,
+        "quality_score": 0.0,
+        "overall_score": 0.6
+      },
+      "Gulf Coast Equipment": {
+        "lead_times": 26.8,
+        "defect_rates": 0.74,
+        "manufacturing_costs": 167431195.0,
+        "number_of_products_sold": 6005041,
+        "revenue_generated": 1922828550.53,
+        "product_count": 2495,
+        "lead_time_score": 0.0,
+        "quality_score": 0.0,
+        "overall_score": 0.0
+      }
+    },
+    "supplier_locations": [
+      {
+        "supplier_name": "Alberta Field Services",
+        "location": "Calgary, Canada"
+      },
+      {
+        "supplier_name": "Asia Pacific Drilling",
+        "location": "Singapore"
+      },
+      {
+        "supplier_name": "Australian Mining Supply",
+        "location": "Perth, Australia"
+      },
+      {
+        "supplier_name": "Brazilian Energy Partners",
+        "location": "Rio de Janeiro, Brazil"
+      },
+      {
+        "supplier_name": "Global Energy Services",
+        "location": "Aberdeen, UK"
+      },
+      {
+        "supplier_name": "Gulf Coast Equipment",
+        "location": "New Orleans, USA"
+      },
+      {
+        "supplier_name": "Middle East Procurement",
+        "location": "Dubai, UAE"
+      },
+      {
+        "supplier_name": "Nordic Offshore Supply",
+        "location": "Stavanger, Norway"
+      },
+      {
+        "supplier_name": "North Sea Logistics",
+        "location": "Rotterdam, Netherlands"
+      },
+      {
+        "supplier_name": "Texas Oilfield Supplies",
+        "location": "Houston, USA"
+      }
+    ],
+    "top_suppliers_by_volume": {
+      "Global Energy Services": 6895229,
+      "Asia Pacific Drilling": 6735789,
+      "Australian Mining Supply": 6681769,
+      "Middle East Procurement": 6433384,
+      "Alberta Field Services": 6333091
+    },
+    "suppliers_with_quality_issues": [
+      {
+        "supplier": "Alberta Field Services",
+        "defect_rate": 0.74,
+        "product_count": 2567
+      },
+      {
+        "supplier": "Brazilian Energy Partners",
+        "defect_rate": 0.74,
+        "product_count": 2449
+      },
+      {
+        "supplier": "Nordic Offshore Supply",
+        "defect_rate": 0.74,
+        "product_count": 2433
+      },
+      {
+        "supplier": "North Sea Logistics",
+        "defect_rate": 0.74,
+        "product_count": 2521
+      },
+      {
+        "supplier": "Middle East Procurement",
+        "defect_rate": 0.74,
+        "product_count": 2566
+      },
+      {
+        "supplier": "Texas Oilfield Supplies",
+        "defect_rate": 0.74,
+        "product_count": 2404
+      },
+      {
+        "supplier": "Gulf Coast Equipment",
+        "defect_rate": 0.74,
+        "product_count": 2495
+      }
+    ],
+    "total_suppliers": 10,
+    "avg_supplier_lead_time": 26.1942,
+    "lead_time_accuracy": {
+      "avg_actual_lead_time": 14.77104,
+      "avg_delay_days": -11.4,
+      "max_delay_days": 33,
+      "delay_rate_percentage": 29.9,
+      "delay_summary": {
+        "on_time": 17516,
+        "delayed": 7484,
+        "severely_delayed": 4852
+      }
+    },
+    "_raw_df": "       order_date shipping_date arrival_date  ... cost_per_unit stockout_risk_score  price_vs_avg\n0      2024-11-23    2024-11-25   2024-12-08  ...     45.686725            0.942131      0.140782\n1      2024-03-22    2024-03-23   2024-03-26  ...    437.005321            5.920000      0.709793\n2      2024-10-22    2024-10-23   2024-10-27  ...    109.485130            5.049084      1.373000\n3      2024-11-23    2024-11-25   2024-12-08  ...    100.006882          165.166667      1.336279\n4      2024-07-23    2024-07-28   2024-08-03  ...    346.514821          480.900000      0.475361\n...           ...           ...          ...  ...           ...                 ...           ...\n24995  2024-12-18    2024-12-19   2025-01-02  ...     90.606667           82.666667      1.755330\n24996  2024-12-25    2024-12-26   2025-01-10  ...   1312.282667            5.426667      1.876630\n24997  2024-03-30    2024-04-04   2024-04-07  ...  21375.700000            6.020833      0.802035\n24998  2024-04-21    2024-04-23   2024-05-17  ...     28.886154          323.225000      0.478762\n24999  2024-04-28    2024-05-02   2024-05-02  ...    358.056364           50.400000      1.296263\n\n[25000 rows x 31 columns]"
+  },
+  "logistics": {
+    "carrier_metrics": {
+      "Baker Hughes Transport": {
+        "avg_shipping_time": 11.7,
+        "total_shipping_cost": 1286711.03,
+        "avg_shipping_cost": 404.24,
+        "shipment_count": 3183
+      },
+      "DB Schenker": {
+        "avg_shipping_time": 11.82,
+        "total_shipping_cost": 1287133.4,
+        "avg_shipping_cost": 414.67,
+        "shipment_count": 3104
+      },
+      "DHL Industrial": {
+        "avg_shipping_time": 11.72,
+        "total_shipping_cost": 1226544.13,
+        "avg_shipping_cost": 403.34,
+        "shipment_count": 3041
+      },
+      "FedEx Freight": {
+        "avg_shipping_time": 11.87,
+        "total_shipping_cost": 1245119.2,
+        "avg_shipping_cost": 393.4,
+        "shipment_count": 3165
+      },
+      "Halliburton Logistics": {
+        "avg_shipping_time": 11.7,
+        "total_shipping_cost": 1210081.73,
+        "avg_shipping_cost": 391.49,
+        "shipment_count": 3091
+      },
+      "Knight Transport": {
+        "avg_shipping_time": 11.78,
+        "total_shipping_cost": 1341323.21,
+        "avg_shipping_cost": 422.2,
+        "shipment_count": 3177
+      },
+      "Maersk Energy": {
+        "avg_shipping_time": 11.94,
+        "total_shipping_cost": 1084714.9,
+        "avg_shipping_cost": 358.35,
+        "shipment_count": 3027
+      },
+      "Schlumberger Shipping": {
+        "avg_shipping_time": 11.65,
+        "total_shipping_cost": 1305168.79,
+        "avg_shipping_cost": 406.34,
+        "shipment_count": 3212
+      }
+    },
+    "transportation_mode_metrics": {
+      "Air": {
+        "shipping_times": 3.19,
+        "shipping_costs": 842.19,
+        "costs": 70240.58,
+        "shipment_count": 6252
+      },
+      "Rail": {
+        "shipping_times": 14.08,
+        "shipping_costs": 259.95,
+        "costs": 66957.34,
+        "shipment_count": 6199
+      },
+      "Road": {
+        "shipping_times": 12.02,
+        "shipping_costs": 271.32,
+        "costs": 68706.09,
+        "shipment_count": 6309
+      },
+      "Sea": {
+        "shipping_times": 17.82,
+        "shipping_costs": 224.07,
+        "costs": 67304.95,
+        "shipment_count": 6240
+      }
+    },
+    "route_metrics": {
+      "Aberdeen -> Rotterdam": {
+        "shipping_times": 11.58,
+        "shipping_costs": 426.8,
+        "shipment_count": 2061
+      },
+      "Calgary -> Houston": {
+        "shipping_times": 11.87,
+        "shipping_costs": 420.38,
+        "shipment_count": 2052
+      },
+      "Dammam -> Shanghai": {
+        "shipping_times": 11.68,
+        "shipping_costs": 379.34,
+        "shipment_count": 2121
+      },
+      "Dubai -> Mumbai": {
+        "shipping_times": 12.01,
+        "shipping_costs": 396.0,
+        "shipment_count": 2096
+      },
+      "Houston -> Aberdeen": {
+        "shipping_times": 11.59,
+        "shipping_costs": 381.7,
+        "shipment_count": 2081
+      },
+      "Houston -> Dubai": {
+        "shipping_times": 11.63,
+        "shipping_costs": 399.75,
+        "shipment_count": 2018
+      },
+      "Mumbai -> Perth": {
+        "shipping_times": 11.85,
+        "shipping_costs": 381.99,
+        "shipment_count": 2105
+      },
+      "Rio -> Houston": {
+        "shipping_times": 11.49,
+        "shipping_costs": 419.88,
+        "shipment_count": 2100
+      },
+      "Rotterdam -> Singapore": {
+        "shipping_times": 11.71,
+        "shipping_costs": 398.19,
+        "shipment_count": 2129
+      },
+      "Shanghai -> Singapore": {
+        "shipping_times": 11.83,
+        "shipping_costs": 405.21,
+        "shipment_count": 2107
+      },
+      "Singapore -> Perth": {
+        "shipping_times": 11.99,
+        "shipping_costs": 396.38,
+        "shipment_count": 2071
+      },
+      "Stavanger -> Aberdeen": {
+        "shipping_times": 12.04,
+        "shipping_costs": 388.87,
+        "shipment_count": 2059
+      }
+    },
+    "slowest_routes": {
+      "Stavanger -> Aberdeen": 12.0,
+      "Dubai -> Mumbai": 12.0,
+      "Singapore -> Perth": 12.0,
+      "Calgary -> Houston": 11.9,
+      "Mumbai -> Perth": 11.9
+    },
+    "most_expensive_carriers": {
+      "Knight Transport": 422.2,
+      "DB Schenker": 414.67,
+      "Schlumberger Shipping": 406.34,
+      "Baker Hughes Transport": 404.24,
+      "DHL Industrial": 403.34
+    },
+    "total_shipping_costs": 9986796.39,
+    "avg_shipping_time": 11.7724,
+    "shipping_cost_anomalies_detected": 781,
+    "_raw_df": "       order_date shipping_date arrival_date  ... cost_per_unit stockout_risk_score  price_vs_avg\n0      2024-11-23    2024-11-25   2024-12-08  ...     45.686725            0.942131      0.140782\n1      2024-03-22    2024-03-23   2024-03-26  ...    437.005321            5.920000      0.709793\n2      2024-10-22    2024-10-23   2024-10-27  ...    109.485130            5.049084      1.373000\n3      2024-11-23    2024-11-25   2024-12-08  ...    100.006882          165.166667      1.336279\n4      2024-07-23    2024-07-28   2024-08-03  ...    346.514821          480.900000      0.475361\n...           ...           ...          ...  ...           ...                 ...           ...\n24995  2024-12-18    2024-12-19   2025-01-02  ...     90.606667           82.666667      1.755330\n24996  2024-12-25    2024-12-26   2025-01-10  ...   1312.282667            5.426667      1.876630\n24997  2024-03-30    2024-04-04   2024-04-07  ...  21375.700000            6.020833      0.802035\n24998  2024-04-21    2024-04-23   2024-05-17  ...     28.886154          323.225000      0.478762\n24999  2024-04-28    2024-05-02   2024-05-02  ...    358.056364           50.400000      1.296263\n\n[25000 rows x 31 columns]"
+  },
+  "manufacturing": {
+    "production_by_type": {
+      "Chemicals": {
+        "production_volumes": 426626,
+        "manufacturing_lead_time": 5.77,
+        "manufacturing_costs": 86974240.56,
+        "defect_rates": 0.6
+      },
+      "Drilling Equipment": {
+        "production_volumes": 37560,
+        "manufacturing_lead_time": 26.47,
+        "manufacturing_costs": 1002005128.53,
+        "defect_rates": 1.34
+      },
+      "Electrical Components": {
+        "production_volumes": 535822,
+        "manufacturing_lead_time": 8.59,
+        "manufacturing_costs": 164557443.71,
+        "defect_rates": 0.81
+      },
+      "Lubricants": {
+        "production_volumes": 2380845,
+        "manufacturing_lead_time": 3.37,
+        "manufacturing_costs": 65780022.91,
+        "defect_rates": 0.32
+      },
+      "Pipes & Tubular": {
+        "production_volumes": 177413,
+        "manufacturing_lead_time": 17.51,
+        "manufacturing_costs": 130248421.93,
+        "defect_rates": 0.97
+      },
+      "Raw Material": {
+        "production_volumes": 1305469,
+        "manufacturing_lead_time": 12.71,
+        "manufacturing_costs": 52981295.14,
+        "defect_rates": 0.93
+      },
+      "Safety Gear": {
+        "production_volumes": 1814991,
+        "manufacturing_lead_time": 3.82,
+        "manufacturing_costs": 75683016.16,
+        "defect_rates": 0.32
+      },
+      "Valves & Fittings": {
+        "production_volumes": 300525,
+        "manufacturing_lead_time": 12.71,
+        "manufacturing_costs": 105671951.71,
+        "defect_rates": 0.65
+      }
+    },
+    "inspection_results_distribution": {
+      "Pass": 22926,
+      "Conditional Pass": 1307,
+      "Fail": 767
+    },
+    "pass_rate_by_product_type": {
+      "Chemicals": 91.7,
+      "Drilling Equipment": 91.9,
+      "Electrical Components": 91.5,
+      "Lubricants": 91.8,
+      "Pipes & Tubular": 91.5,
+      "Raw Material": 91.7,
+      "Safety Gear": 92.4,
+      "Valves & Fittings": 91.2
+    },
+    "high_defect_items": [
+      {
+        "sku": "RAW-7399fd",
+        "product_type": "Raw Material",
+        "defect_rates": 2.68,
+        "supplier_name": "Gulf Coast Equipment",
+        "inspection_results": "Fail"
+      },
+      {
+        "sku": "PIP-793b9f",
+        "product_type": "Pipes & Tubular",
+        "defect_rates": 1.73,
+        "supplier_name": "Gulf Coast Equipment",
+        "inspection_results": "Conditional Pass"
+      },
+      {
+        "sku": "DRL-871d00",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.62,
+        "supplier_name": "Asia Pacific Drilling",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "RAW-2dda31",
+        "product_type": "Raw Material",
+        "defect_rates": 1.61,
+        "supplier_name": "Asia Pacific Drilling",
+        "inspection_results": "Fail"
+      },
+      {
+        "sku": "DRL-12595f",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.6,
+        "supplier_name": "Brazilian Energy Partners",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-ad6d9d",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.77,
+        "supplier_name": "Nordic Offshore Supply",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-105c1b",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.52,
+        "supplier_name": "Middle East Procurement",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-2ff4ec",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 2.29,
+        "supplier_name": "North Sea Logistics",
+        "inspection_results": "Conditional Pass"
+      },
+      {
+        "sku": "DRL-af098e",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.8,
+        "supplier_name": "Middle East Procurement",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-9297d2",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.65,
+        "supplier_name": "North Sea Logistics",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-5fe932",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.95,
+        "supplier_name": "Global Energy Services",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-10eef0",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.69,
+        "supplier_name": "Asia Pacific Drilling",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-e089b9",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.56,
+        "supplier_name": "Asia Pacific Drilling",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "ELC-53c046",
+        "product_type": "Electrical Components",
+        "defect_rates": 2.28,
+        "supplier_name": "Nordic Offshore Supply",
+        "inspection_results": "Fail"
+      },
+      {
+        "sku": "ELC-9f6c28",
+        "product_type": "Electrical Components",
+        "defect_rates": 2.04,
+        "supplier_name": "Asia Pacific Drilling",
+        "inspection_results": "Fail"
+      },
+      {
+        "sku": "DRL-dc6780",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.64,
+        "supplier_name": "North Sea Logistics",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-aec395",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.62,
+        "supplier_name": "Texas Oilfield Supplies",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-1ce6cf",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.91,
+        "supplier_name": "North Sea Logistics",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "DRL-f60a97",
+        "product_type": "Drilling Equipment",
+        "defect_rates": 1.63,
+        "supplier_name": "Middle East Procurement",
+        "inspection_results": "Pass"
+      },
+      {
+        "sku": "RAW-821ced",
+        "product_type": "Raw Material",
+        "defect_rates": 2.65,
+        "supplier_name": "Brazilian Energy Partners",
+        "inspection_results": "Fail"
+      }
+    ],
+    "cost_efficiency_by_type": {
+      "Chemicals": 336.63,
+      "Drilling Equipment": 27255.34,
+      "Electrical Components": 605.36,
+      "Lubricants": 39.32,
+      "Pipes & Tubular": 1253.58,
+      "Raw Material": 55.96,
+      "Safety Gear": 73.14,
+      "Valves & Fittings": 620.45
+    },
+    "total_production_volume": 6979251,
+    "total_manufacturing_costs": 1683901520.65,
+    "overall_pass_rate": 91.704,
+    "_raw_df": "       order_date shipping_date arrival_date  ... cost_per_unit stockout_risk_score  price_vs_avg\n0      2024-11-23    2024-11-25   2024-12-08  ...     45.686725            0.942131      0.140782\n1      2024-03-22    2024-03-23   2024-03-26  ...    437.005321            5.920000      0.709793\n2      2024-10-22    2024-10-23   2024-10-27  ...    109.485130            5.049084      1.373000\n3      2024-11-23    2024-11-25   2024-12-08  ...    100.006882          165.166667      1.336279\n4      2024-07-23    2024-07-28   2024-08-03  ...    346.514821          480.900000      0.475361\n...           ...           ...          ...  ...           ...                 ...           ...\n24995  2024-12-18    2024-12-19   2025-01-02  ...     90.606667           82.666667      1.755330\n24996  2024-12-25    2024-12-26   2025-01-10  ...   1312.282667            5.426667      1.876630\n24997  2024-03-30    2024-04-04   2024-04-07  ...  21375.700000            6.020833      0.802035\n24998  2024-04-21    2024-04-23   2024-05-17  ...     28.886154          323.225000      0.478762\n24999  2024-04-28    2024-05-02   2024-05-02  ...    358.056364           50.400000      1.296263\n\n[25000 rows x 31 columns]"
+  },
+  "risk": {
+    "supplier_concentration": {
+      "Alberta Field Services": 10.0,
+      "Asia Pacific Drilling": 10.1,
+      "Australian Mining Supply": 10.1,
+      "Brazilian Energy Partners": 9.9,
+      "Global Energy Services": 10.3,
+      "Gulf Coast Equipment": 9.9,
+      "Middle East Procurement": 10.1,
+      "Nordic Offshore Supply": 9.9,
+      "North Sea Logistics": 10.1,
+      "Texas Oilfield Supplies": 9.6
+    },
+    "single_source_count": 24996,
+    "high_lead_time_count": 2625,
+    "high_stockout_risk_count": 8410,
+    "stockout_risk_percentage": 33.6,
+    "suppliers_with_quality_risk": {
+      "Nordic Offshore Supply": 0.74,
+      "Brazilian Energy Partners": 0.74,
+      "Alberta Field Services": 0.74,
+      "Texas Oilfield Supplies": 0.74,
+      "Middle East Procurement": 0.74
+    },
+    "cost_volatility_by_type": {
+      "Chemicals": 17903.63,
+      "Drilling Equipment": 163982.72,
+      "Electrical Components": 34402.84,
+      "Lubricants": 14320.66,
+      "Pipes & Tubular": 25063.59,
+      "Raw Material": 11625.0,
+      "Safety Gear": 17065.9,
+      "Valves & Fittings": 21963.74
+    },
+    "out_of_stock_count": 3843,
+    "delay_summary": {
+      "on_time": 17516,
+      "delayed": 7484,
+      "severely_delayed": 4852
+    },
+    "_raw_df": "       order_date shipping_date arrival_date  ... cost_per_unit stockout_risk_score  price_vs_avg\n0      2024-11-23    2024-11-25   2024-12-08  ...     45.686725            0.942131      0.140782\n1      2024-03-22    2024-03-23   2024-03-26  ...    437.005321            5.920000      0.709793\n2      2024-10-22    2024-10-23   2024-10-27  ...    109.485130            5.049084      1.373000\n3      2024-11-23    2024-11-25   2024-12-08  ...    100.006882          165.166667      1.336279\n4      2024-07-23    2024-07-28   2024-08-03  ...    346.514821          480.900000      0.475361\n...           ...           ...          ...  ...           ...                 ...           ...\n24995  2024-12-18    2024-12-19   2025-01-02  ...     90.606667           82.666667      1.755330\n24996  2024-12-25    2024-12-26   2025-01-10  ...   1312.282667            5.426667      1.876630\n24997  2024-03-30    2024-04-04   2024-04-07  ...  21375.700000            6.020833      0.802035\n24998  2024-04-21    2024-04-23   2024-05-17  ...     28.886154          323.225000      0.478762\n24999  2024-04-28    2024-05-02   2024-05-02  ...    358.056364           50.400000      1.296263\n\n[25000 rows x 31 columns]"
+  },
+  "procurement": {
+    "urgent_procurement_items": [
+      {
+        "sku": "SAF-4fc390",
+        "product_type": "Safety Gear",
+        "supplier_name": "North Sea Logistics",
+        "stock_levels": 3,
+        "recommended_order_qty": 991.0,
+        "lead_times": 10,
+        "price": 348.61
+      },
+      {
+        "sku": "VAL-c88791",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "North Sea Logistics",
+        "stock_levels": 1,
+        "recommended_order_qty": 1443.0,
+        "lead_times": 21,
+        "price": 736.03
+      },
+      {
+        "sku": "VAL-79751d",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Alberta Field Services",
+        "stock_levels": 29,
+        "recommended_order_qty": 252.0,
+        "lead_times": 33,
+        "price": 2654.51
+      },
+      {
+        "sku": "LUB-9b703b",
+        "product_type": "Lubricants",
+        "supplier_name": "Global Energy Services",
+        "stock_levels": 8,
+        "recommended_order_qty": 563.0,
+        "lead_times": 3,
+        "price": 97.8
+      },
+      {
+        "sku": "SAF-11f642",
+        "product_type": "Safety Gear",
+        "supplier_name": "Global Energy Services",
+        "stock_levels": 0,
+        "recommended_order_qty": 153.0,
+        "lead_times": 11,
+        "price": 492.29
+      },
+      {
+        "sku": "VAL-a0ea44",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Global Energy Services",
+        "stock_levels": 17,
+        "recommended_order_qty": 303.0,
+        "lead_times": 19,
+        "price": 1078.75
+      },
+      {
+        "sku": "LUB-1e43b2",
+        "product_type": "Lubricants",
+        "supplier_name": "Global Energy Services",
+        "stock_levels": 0,
+        "recommended_order_qty": 91.0,
+        "lead_times": 4,
+        "price": 147.61
+      },
+      {
+        "sku": "RAW-12b97f",
+        "product_type": "Raw Material",
+        "supplier_name": "Global Energy Services",
+        "stock_levels": 20,
+        "recommended_order_qty": 13860.0,
+        "lead_times": 45,
+        "price": 173.44
+      },
+      {
+        "sku": "CHM-28f811",
+        "product_type": "Chemicals",
+        "supplier_name": "Gulf Coast Equipment",
+        "stock_levels": 0,
+        "recommended_order_qty": 55.0,
+        "lead_times": 8,
+        "price": 1134.67
+      },
+      {
+        "sku": "DRL-fa83d7",
+        "product_type": "Drilling Equipment",
+        "supplier_name": "Australian Mining Supply",
+        "stock_levels": 8,
+        "recommended_order_qty": 528.0,
+        "lead_times": 66,
+        "price": 9109.71
+      },
+      {
+        "sku": "VAL-a348d1",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Alberta Field Services",
+        "stock_levels": 1,
+        "recommended_order_qty": 200.0,
+        "lead_times": 23,
+        "price": 2622.13
+      },
+      {
+        "sku": "RAW-178b95",
+        "product_type": "Raw Material",
+        "supplier_name": "North Sea Logistics",
+        "stock_levels": 0,
+        "recommended_order_qty": 1447.0,
+        "lead_times": 45,
+        "price": 128.78
+      },
+      {
+        "sku": "DRL-871d00",
+        "product_type": "Drilling Equipment",
+        "supplier_name": "Asia Pacific Drilling",
+        "stock_levels": 5,
+        "recommended_order_qty": 176.0,
+        "lead_times": 37,
+        "price": 17477.37
+      },
+      {
+        "sku": "ELC-4ae243",
+        "product_type": "Electrical Components",
+        "supplier_name": "Middle East Procurement",
+        "stock_levels": 0,
+        "recommended_order_qty": 232.0,
+        "lead_times": 11,
+        "price": 266.24
+      },
+      {
+        "sku": "RAW-4ad137",
+        "product_type": "Raw Material",
+        "supplier_name": "North Sea Logistics",
+        "stock_levels": 0,
+        "recommended_order_qty": 299.0,
+        "lead_times": 43,
+        "price": 392.1
+      }
+    ],
+    "urgent_procurement_count": 8410,
+    "overpriced_items": [
+      {
+        "sku": "VAL-79751d",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Alberta Field Services",
+        "price": 2654.51
+      },
+      {
+        "sku": "VAL-074398",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Alberta Field Services",
+        "price": 2823.79
+      },
+      {
+        "sku": "SAF-11f642",
+        "product_type": "Safety Gear",
+        "supplier_name": "Global Energy Services",
+        "price": 492.29
+      },
+      {
+        "sku": "CHM-45d3e0",
+        "product_type": "Chemicals",
+        "supplier_name": "North Sea Logistics",
+        "price": 1612.83
+      },
+      {
+        "sku": "VAL-a348d1",
+        "product_type": "Valves & Fittings",
+        "supplier_name": "Alberta Field Services",
+        "price": 2622.13
+      },
+      {
+        "sku": "PIP-5dd596",
+        "product_type": "Pipes & Tubular",
+        "supplier_name": "Gulf Coast Equipment",
+        "price": 4186.27
+      },
+      {
+        "sku": "LUB-3331ba",
+        "product_type": "Lubricants",
+        "supplier_name": "Texas Oilfield Supplies",
+        "price": 266.01
+      },
+      {
+        "sku": "CHM-7615a4",
+        "product_type": "Chemicals",
+        "supplier_name": "Brazilian Energy Partners",
+        "price": 1574.73
+      },
+      {
+        "sku": "LUB-1a1611",
+        "product_type": "Lubricants",
+        "supplier_name": "Global Energy Services",
+        "price": 294.82
+      },
+      {
+        "sku": "RAW-6d0ac3",
+        "product_type": "Raw Material",
+        "supplier_name": "North Sea Logistics",
+        "price": 478.76
+      }
+    ],
+    "overpriced_count": 5448,
+    "bulk_purchase_candidates": [
+      {
+        "sku": "SAF-59253f",
+        "product_type": "Safety Gear",
+        "supplier_name": "Brazilian Energy Partners",
+        "number_of_products_sold": 70951,
+        "price": 21.04,
+        "order_quantities": 5224
+      },
+      {
+        "sku": "SAF-43c4f9",
+        "product_type": "Safety Gear",
+        "supplier_name": "Texas Oilfield Supplies",
+        "number_of_products_sold": 66636,
+        "price": 20.69,
+        "order_quantities": 6025
+      },
+      {
+        "sku": "SAF-151643",
+        "product_type": "Safety Gear",
+        "supplier_name": "Global Energy Services",
+        "number_of_products_sold": 64440,
+        "price": 24.72,
+        "order_quantities": 6537
+      },
+      {
+        "sku": "SAF-32cab0",
+        "product_type": "Safety Gear",
+        "supplier_name": "Alberta Field Services",
+        "number_of_products_sold": 63442,
+        "price": 23.21,
+        "order_quantities": 6760
+      },
+      {
+        "sku": "SAF-25dd74",
+        "product_type": "Safety Gear",
+        "supplier_name": "Texas Oilfield Supplies",
+        "number_of_products_sold": 61069,
+        "price": 22.98,
+        "order_quantities": 5017
+      },
+      {
+        "sku": "SAF-70f0c3",
+        "product_type": "Safety Gear",
+        "supplier_name": "Alberta Field Services",
+        "number_of_products_sold": 60013,
+        "price": 26.31,
+        "order_quantities": 4532
+      },
+      {
+        "sku": "SAF-4f488e",
+        "product_type": "Safety Gear",
+        "supplier_name": "Global Energy Services",
+        "number_of_products_sold": 58751,
+        "price": 24.31,
+        "order_quantities": 4676
+      },
+      {
+        "sku": "SAF-d6d9d8",
+        "product_type": "Safety Gear",
+        "supplier_name": "Gulf Coast Equipment",
+        "number_of_products_sold": 58260,
+        "price": 25.49,
+        "order_quantities": 6257
+      },
+      {
+        "sku": "SAF-322ffe",
+        "product_type": "Safety Gear",
+        "supplier_name": "Middle East Procurement",
+        "number_of_products_sold": 57798,
+        "price": 20.07,
+        "order_quantities": 4717
+      },
+      {
+        "sku": "SAF-f151d6",
+        "product_type": "Safety Gear",
+        "supplier_name": "Global Energy Services",
+        "number_of_products_sold": 54304,
+        "price": 21.37,
+        "order_quantities": 3859
+      }
+    ],
+    "supplier_product_distribution": {
+      "Alberta Field Services": 2567,
+      "Asia Pacific Drilling": 2508,
+      "Australian Mining Supply": 2513,
+      "Brazilian Energy Partners": 2449,
+      "Global Energy Services": 2544,
+      "Gulf Coast Equipment": 2495,
+      "Middle East Procurement": 2566,
+      "Nordic Offshore Supply": 2433,
+      "North Sea Logistics": 2521,
+      "Texas Oilfield Supplies": 2404
+    },
+    "total_procurement_value": 25677058514.85,
+    "avg_order_quantity": 222.9736
+  },
+  "test_facts": {
+    "total_revenue": 19474531930.6,
+    "total_revenue_formatted": "$19.47 Billion",
+    "unique_products": 24998,
+    "unique_suppliers": 10,
+    "total_units_sold": 63489254,
+    "total_units_sold_formatted": "63.49 Million",
+    "supply_chain_health_score": 67.4,
+    "low_stock_count": 0,
+    "out_of_stock_count": 3843,
+    "overstock_value": 0,
+    "avg_defect_rate": 0,
+    "supplier_count": 10,
+    "single_source_count": 24996,
+    "high_risk_count": 8410,
+    "manufacturing_pass_rate": 91.704,
+    "urgent_procurement_count": 8410,
+    "total_procurement_value": 25677058514.85
+  }
+}

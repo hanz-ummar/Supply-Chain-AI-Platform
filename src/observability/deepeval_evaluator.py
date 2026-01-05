@@ -288,64 +288,82 @@ Respond with ONLY a number from 0 to 10:"""
 
 
 def get_test_cases() -> list[dict]:
-    """Get test cases for DeepEval evaluation."""
+    """Get test cases for DeepEval evaluation from live outputs.
+    
+    Loads from tests/test_outputs.json if available, otherwise uses static fallback.
+    """
+    import json
+    from pathlib import Path
+    
+    output_file = Path(__file__).parent.parent.parent / "tests" / "test_outputs.json"
+    
+    if output_file.exists():
+        try:
+            with open(output_file, 'r') as f:
+                data = json.load(f)
+                facts = data.get("test_facts", {})
+                
+                if facts:
+                    # Generate test cases from live outputs
+                    revenue = facts.get("total_revenue_formatted", "$7.82 Billion")
+                    suppliers = facts.get("unique_suppliers", 10)
+                    single_source = facts.get("single_source_count", 9996)
+                    out_of_stock = facts.get("out_of_stock_count", 1517)
+                    defect_rate = facts.get("avg_defect_rate", 0.0073)
+                    low_stock = facts.get("low_stock_count", 4399)
+                    
+                    return [
+                        {
+                            "name": "Revenue Query",
+                            "question": "What is the total revenue?",
+                            "answer": f"The total revenue is {revenue}.",
+                            "context": [f"Total Revenue: {revenue}"]
+                        },
+                        {
+                            "name": "Supplier Count",
+                            "question": "How many suppliers are there?",
+                            "answer": f"There are {suppliers} suppliers.",
+                            "context": [f"Number of Suppliers: {suppliers}"]
+                        },
+                        {
+                            "name": "Single Source Risk",
+                            "question": "How many items have single-source supply risk?",
+                            "answer": f"There are {single_source} single-source items.",
+                            "context": [f"Single Source SKUs: {single_source}"]
+                        },
+                        {
+                            "name": "Inventory Status",
+                            "question": "How many items are out of stock?",
+                            "answer": f"There are {out_of_stock} out-of-stock items and {low_stock} low stock items.",
+                            "context": [
+                                f"Out of Stock: {out_of_stock}",
+                                f"Low Stock: {low_stock}"
+                            ]
+                        },
+                        {
+                            "name": "Supplier Quality",
+                            "question": "What is the average defect rate?",
+                            "answer": f"The average defect rate is {defect_rate:.2%}.",
+                            "context": [f"Average Defect Rate: {defect_rate:.2%}"]
+                        },
+                    ]
+        except Exception as e:
+            print(f"⚠ Error loading test_outputs.json: {e}")
+    
+    # Fallback to static test cases
+    print("⚠ Using static fallback test cases. Run 'run_export_outputs.bat' for live data.")
     return [
         {
             "name": "Revenue Query",
             "question": "What is the total revenue?",
-            "answer": "The total revenue is **$19.47 Billion**.",
-            "context": [
-                "Total Revenue: $19,474,531,930.60",
-                "Total Units Sold: 63,489,254",
-                "Active Suppliers: 10"
-            ]
+            "answer": "The total revenue is $7.82 Billion.",
+            "context": ["Total Revenue: $7.82 Billion"]
         },
         {
             "name": "Supplier Count",
-            "question": "How many suppliers do we have?",
-            "answer": "There are **10 active suppliers**. The top supplier is Global Energy Services with 6.9M units.",
-            "context": [
-                "Active Suppliers: 10",
-                "Top Supplier: Global Energy Services with 6.9M units"
-            ]
-        },
-        {
-            "name": "Single Source Risk",
-            "question": "What is our single-source supply risk?",
-            "answer": "There are **24,996 single-source items** identified in the data.",
-            "context": [
-                "Single Source Items: 24,996",
-                "These items have only one supplier"
-            ]
-        },
-        {
-            "name": "Shipping Anomalies",
-            "question": "How many shipping anomalies were detected?",
-            "answer": "**781 shipping cost anomalies** were detected, representing 3.12% of shipments.",
-            "context": [
-                "Shipping Cost Anomalies: 781 (3.12%)",
-                "Z-score threshold: 2.0"
-            ]
-        },
-        {
-            "name": "Inventory Health",
-            "question": "What is our inventory situation?",
-            "answer": "Total inventory value is **$6.61 Billion**. There are **3,843 out-of-stock items** and **$4.70 Billion** in overstock.",
-            "context": [
-                "Total Inventory Value: $6.61 Billion",
-                "Out of Stock Items: 3,843",
-                "Overstock Value: $4.70 Billion"
-            ]
-        },
-        {
-            "name": "Supplier Performance",
-            "question": "What are the supplier defect rates?",
-            "answer": "Alberta Field Services has a defect rate of **0.74%**. Brazilian Energy Partners has a defect rate of **0.74%**. The average defect rate is **0.74%**.",
-            "context": [
-                "Alberta Field Services: Defect Rate 0.74%",
-                "Brazilian Energy Partners: Defect Rate 0.74%",
-                "Average Defect Rate: 0.74%"
-            ]
+            "question": "How many suppliers are there?",
+            "answer": "There are 10 suppliers.",
+            "context": ["Number of Suppliers: 10"]
         },
     ]
 

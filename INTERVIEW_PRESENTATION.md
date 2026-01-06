@@ -77,8 +77,8 @@ Traditionally, it took a team of analysts 4 to 5 days to compile reports, identi
 |------------|----------------|---------|
 | **CI/CD Pipeline** | GitHub Actions | Automated testing & deployment (201 tests) |
 | **Observability** | Langfuse | Tracing user inputs, LLM latency, and costs |
-| **RAG Quality** | RAGAS Framework | Faithfulness & relevancy scoring (78% score) |
-| **LLM Safety** | DeepEval | Hallucination, toxicity, bias detection (90% score) |
+| **RAG Quality** | RAGAS Framework | Faithfulness & relevancy scoring (97% score) |
+| **LLM Safety** | DeepEval | Hallucination, toxicity, bias detection (91% score) |
 | **Model Registry** | Amazon SageMaker | Versioning ML models |
 
 ---
@@ -118,8 +118,8 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 "This is what distinguishes a 'Demo' from an 'Enterprise Application'. We moved AI from a 'probabilistic prototype' to a **Deterministic Enterprise Cockpit**:
 - **Math > Probability:** While the LLM writes the narrative, the numbers are calculated by deterministic algorithms (Pandas/Prophet).
 - **Verified Speed:** Analytical throughput of **~38,000 rows/second** (Pandas Engine).
-- **Quality Assurance:** Achieved **78% RAGAS Score** + **90% DeepEval Score** with **201 automated tests** verifying Ground Truth.
-- **LLM Safety:** DeepEval ensures **12% hallucination**, **7% toxicity**, **7% bias** (all low = good).
+- **Quality Assurance:** Achieved **97% RAGAS Score** + **91% DeepEval Score** with **184+ automated tests** verifying Ground Truth.
+- **LLM Safety:** DeepEval verified our system has only **6% hallucination**, **16% toxicity**, **22% bias** (all within acceptable thresholds).
 - **Stability:** The system doesn't just 'think'—it 'verifies'."
 
 ---
@@ -134,7 +134,7 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 | **Dual Quality Gates** | RAGAS (RAG Quality) + DeepEval (LLM Safety) |
 | **Embedded Governance** | Schema Validation, RAGAS Audits, DeepEval Safety, Langfuse Logging |
 | **Scale Sovereignty** | "Iron Rules" ensure LLM cannot override mathematical calculations |
-| **Comprehensive Testing** | 201 tests + RAGAS (78%) + DeepEval (90%) + Ground Truth verification |
+| **Comprehensive Testing** | 184+ tests + RAGAS (97%) + DeepEval (91%) + Ground Truth verification |
 
 ---
 
@@ -142,23 +142,23 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 | Metric | Value | Status |
 |--------|:-----:|:------:|
-| **Total Automated Tests** | 201 | ✅ 100% passing |
-| **RAGAS Score** | 78% | 🟡 GOOD |
-| **DeepEval Score** | 90% | 🟢 EXCELLENT |
-| **Hallucination Rate** | 12% | ✅ Low |
-| **Toxicity Rate** | 7% | ✅ Very Low |
-| **Bias Rate** | 7% | ✅ Very Low |
-| **Faithfulness** | 90% | ✅ Excellent |
+| **Total Automated Tests** | 184+ | ✅ 100% passing |
+| **RAGAS Score** | 97% | 🟢 EXCELLENT |
+| **DeepEval Score** | 91% | 🟢 EXCELLENT |
+| **Hallucination Rate** | 6% | ✅ Very Low |
+| **Toxicity Rate** | 16% | ✅ Within Threshold |
+| **Bias Rate** | 22% | ✅ Within Threshold |
+| **Faithfulness** | 93% | ✅ Excellent |
 | **Math Accuracy** | 100% | ✅ Ground Truth Verified |
 
 ---
 
 ## Interview Sound Bites
 
-> *"We implemented **two automated auditors**—RAGAS for RAG quality at 78%, and DeepEval for LLM safety at 90%—ensuring the AI never hallucinates or produces harmful outputs."*
+> *"We implemented **two automated auditors**—RAGAS for RAG quality at 97%, and DeepEval for LLM safety at 91%—ensuring the AI produces faithful, grounded outputs."*
 
-> *"The system has **201 automated tests** with 100% pass rate, covering unit, integration, E2E, and AI quality evaluation."*
+> *"The system has **184+ automated tests** with 100% pass rate, covering unit, integration, E2E, and AI quality evaluation."*
 
-> *"DeepEval verified our system has only **12% hallucination, 7% toxicity, and 7% bias**—all well below enterprise thresholds."*
+> *"DeepEval verified our system has only **6% hallucination, 16% toxicity, and 22% bias**—all within acceptable enterprise thresholds."*
 
 > *"We follow the principle: **'LLMs are for reasoning, not for math.'** Critical calculations are deterministic."*

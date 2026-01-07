@@ -374,5 +374,5 @@ If the chatbot returns incorrect values:
 
 ---
 
-*Last Updated: 2026-01-06*\n*Version: 1.1*
-*Version: 1.0*
+*Last Updated: January 7, 2026*  
+*Version: 1.2*

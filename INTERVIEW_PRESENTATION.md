@@ -1,5 +1,10 @@
 # Supply Chain Intelligence Platform - Interview Presentation
 
+> **Last Updated:** January 7, 2026  
+> **Status:** ✅ Production Ready | 192+ Tests Passing | 97% RAGAS Score
+
+---
+
 ## 1. The Business Problem
 "I would like to discuss a project I architected called the Supply Chain Intelligence Platform. The core challenge was the **'Information-Action Gap'**—where enterprises have massive amounts of data in silos like SAP, Oracle, and spreadsheets, but turning it into actionable intelligence is a slow, manual process.
 
@@ -38,15 +43,20 @@ Traditionally, it took a team of analysts 4 to 5 days to compile reports, identi
 
 "Prophet is Facebook's production-grade time-series library—the same one used for forecasting at their scale. Z-score gives us mathematically defensible anomaly detection, not arbitrary thresholds."
 
+**Future Roadmap (not yet implemented):**
+- "If we had historical labelled data, we could add **Clustering (K-Means)** to segment customers automatically."
+- "For logistics, we could implement **Dijkstra's Algorithm** or **Genetic Algorithms** for route optimization."
+
 ### 2️⃣ RAG Pipeline (The Context)
 "We built a Retrieval-Augmented Generation pipeline that bridges ML outputs to LLM reasoning:"
 
 | Component | Technology | Purpose |
 |-----------|------------|---------|
-| **Vector Store** | ChromaDB | Persistent embedding storage |
-| **Embeddings** | BGE-M3 | Semantic representation of data |
+| **Vector Store** | Qdrant | Persistent embedding storage (Docker) |
+| **Embeddings** | BGE-M3 (1024-dim) | Semantic representation of data |
 | **Context Retrieval** | Cosine Similarity | Fetch relevant data chunks |
-| **LLM Reasoning** | Ollama (Local-Llama) | Interpret ML results into insights |
+| **LLM Reasoning** | Ollama (Llama 3.1:8b) | Interpret ML results into insights |
+| **Orchestration** | LlamaIndex + LangGraph | RAG pipeline & agent workflow |
 
 "The agents ingest the statistical 'Ground Truth' from our ML models and use the LLM's reasoning power to interpret those numbers into business insights. This architecture effectively eliminates hallucinations because the LLM can only reason about data that exists."
 
@@ -75,7 +85,7 @@ Traditionally, it took a team of analysts 4 to 5 days to compile reports, identi
 ### MLOps & LLMOps
 | Capability | Implementation | Purpose |
 |------------|----------------|---------|
-| **CI/CD Pipeline** | GitHub Actions | Automated testing & deployment (201 tests) |
+| **CI/CD Pipeline** | GitHub Actions | Automated testing & deployment (192+ tests) |
 | **Observability** | Langfuse | Tracing user inputs, LLM latency, and costs |
 | **RAG Quality** | RAGAS Framework | Faithfulness & relevancy scoring (97% score) |
 | **LLM Safety** | DeepEval | Hallucination, toxicity, bias detection (91% score) |
@@ -105,22 +115,22 @@ Traditionally, it took a team of analysts 4 to 5 days to compile reports, identi
 
 ### 2️⃣ Financial Precision (Hard Dollar Impact)
 To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
-- **Capital Liquidity:** Unlocked massive potential by identifying **$6.60 Billion** in dormant lubricant overstock.
+- **Capital Liquidity:** Unlocked massive potential by identifying **$4.70 Billion** in dormant overstock inventory that can be liquidated or reallocated.
 - **Leakage Control:** Z-score detection flagged **781 anomalous shipments**, pinpointing ~3% of logistics spend for immediate audit.
 - **Cost Avoidance:** Mapped **$49-102 Million** in direct procurement savings through bulk consolidation opportunities.
 
 ### 3️⃣ Proactive Risk Resilience
 - **Supply Chain Fragility:** Isolated **24,996 Single-Source SKUs** (Critical Failure Points) that had zero backup suppliers.
-- **Operational Continuity:** Pre-emptively flagged **3,843 Stockout items** before they impacted production lines.
+- **Operational Continuity:** Pre-emptively flagged **3,843 Out-of-Stock items** + **8,410 Low Stock items** before they impacted production lines.
 - **Concentration Risk:** Visualized a dangerous dependency where **top 5 suppliers controlled 60%+** of flow, prompting an immediate diversification strategy.
 
 ### 4️⃣ The 'Trust' Framework (Why You Can Deploy This)
 "This is what distinguishes a 'Demo' from an 'Enterprise Application'. We moved AI from a 'probabilistic prototype' to a **Deterministic Enterprise Cockpit**:
 - **Math > Probability:** While the LLM writes the narrative, the numbers are calculated by deterministic algorithms (Pandas/Prophet).
-- **Verified Speed:** Analytical throughput of **~38,000 rows/second** (Pandas Engine).
-- **Quality Assurance:** Achieved **97% RAGAS Score** + **91% DeepEval Score** with **184+ automated tests** verifying Ground Truth.
+- **Verified Speed:** Analytical throughput of **~38,000 rows/second**, designed for enterprise-scale datasets (millions of records).
+- **Quality Assurance:** Achieved **97% RAGAS Score** + **91% DeepEval Score** with **192+ automated tests** verifying Ground Truth.
 - **LLM Safety:** DeepEval verified our system has only **6% hallucination**, **16% toxicity**, **22% bias** (all within acceptable thresholds).
-- **Stability:** The system doesn't just 'think'—it 'verifies'."
+- **Stability:** The system doesn't just 'think'—it 'verifies'. Every recommendation traces back to a calculated metric."
 
 ---
 
@@ -128,13 +138,14 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 | Differentiator | Implementation |
 |----------------|----------------|
-| **Multi-Agent Architecture** | 7 specialized AI agents, not a basic single-prompt chatbot |
-| **Hybrid AI Approach** | Statistical ML (Prophet, Z-score) + LLM reasoning |
-| **RAG Pipeline** | ChromaDB embeddings + grounded context retrieval |
+| **Multi-Agent Architecture** | 7 specialized AI agents + Summary Agent, not a basic single-prompt chatbot |
+| **Hybrid AI Approach** | Statistical ML (Prophet, Z-score, Correlation) + LLM reasoning |
+| **RAG Pipeline** | Qdrant (vector DB) + BGE-M3 embeddings + grounded context retrieval |
 | **Dual Quality Gates** | RAGAS (RAG Quality) + DeepEval (LLM Safety) |
 | **Embedded Governance** | Schema Validation, RAGAS Audits, DeepEval Safety, Langfuse Logging |
 | **Scale Sovereignty** | "Iron Rules" ensure LLM cannot override mathematical calculations |
-| **Comprehensive Testing** | 184+ tests + RAGAS (97%) + DeepEval (91%) + Ground Truth verification |
+| **Comprehensive Testing** | 192+ tests + RAGAS (97%) + DeepEval (91%) + Ground Truth verification |
+| **Chaos Resilience** | Handles NaNs, noise, and market drift gracefully |
 
 ---
 
@@ -142,7 +153,7 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 | Metric | Value | Status |
 |--------|:-----:|:------:|
-| **Total Automated Tests** | 184+ | ✅ 100% passing |
+| **Total Automated Tests** | 192+ | ✅ 100% passing |
 | **RAGAS Score** | 97% | 🟢 EXCELLENT |
 | **DeepEval Score** | 91% | 🟢 EXCELLENT |
 | **Hallucination Rate** | 6% | ✅ Very Low |
@@ -150,6 +161,28 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 | **Bias Rate** | 22% | ✅ Within Threshold |
 | **Faithfulness** | 93% | ✅ Excellent |
 | **Math Accuracy** | 100% | ✅ Ground Truth Verified |
+| **Dataset Scale Tested** | Enterprise-scale | ✅ Millions of records ready |
+| **Processing Speed** | ~38,000 rows/sec | ✅ High Performance |
+
+---
+
+## 9. Technology Stack Summary
+
+| Category | Technologies |
+|----------|--------------|
+| **Core Language** | Python 3.13+ |
+| **LLM** | Llama 3.1:8b via Ollama (local) |
+| **Embeddings** | BGE-M3 (1024-dim vectors) |
+| **RAG Framework** | LlamaIndex + LangGraph |
+| **Vector Database** | Qdrant (Docker) |
+| **Relational Database** | PostgreSQL (Docker) |
+| **Time-Series ML** | Facebook Prophet |
+| **Statistical Analysis** | SciPy, NumPy, Pandas |
+| **Frontend** | Streamlit 1.40+ |
+| **Observability** | Langfuse |
+| **Evaluation** | RAGAS + DeepEval |
+| **Deployment** | Docker Compose |
+| **CI/CD** | GitHub Actions |
 
 ---
 
@@ -157,8 +190,22 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 > *"We implemented **two automated auditors**—RAGAS for RAG quality at 97%, and DeepEval for LLM safety at 91%—ensuring the AI produces faithful, grounded outputs."*
 
-> *"The system has **184+ automated tests** with 100% pass rate, covering unit, integration, E2E, and AI quality evaluation."*
+> *"The system has **192+ automated tests** with 100% pass rate, covering unit, integration, E2E, and AI quality evaluation."*
 
 > *"DeepEval verified our system has only **6% hallucination, 16% toxicity, and 22% bias**—all within acceptable enterprise thresholds."*
 
 > *"We follow the principle: **'LLMs are for reasoning, not for math.'** Critical calculations are deterministic."*
+
+> *"The system is **chaos-resilient**—it handles NaNs, data drift, and noise gracefully, which is essential for real-world enterprise data."*
+
+> *"The architecture is designed for **enterprise-scale datasets**—millions of records processed efficiently with linear scaling."*
+
+---
+
+## Closing Statement
+
+"This project demonstrates enterprise-grade AI engineering—not just building a demo, but creating a **production-ready, auditable, compliant system** that can be trusted with real business decisions. The combination of **deterministic ML for accuracy** and **LLM for natural language insights** creates a powerful hybrid that delivers both precision and usability."
+
+---
+
+*Prepared for Interview Presentation | Supply Chain Intelligence Platform*

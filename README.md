@@ -980,9 +980,9 @@ MIT License - See [LICENSE](LICENSE) for details.
 
 ## ✅ Testing & Quality Assurance
 
-The project maintains a rigorous standard of code quality and reliability, ensured by a comprehensive test suite of **184+ tests** covering all aspects of the application.
+The project maintains a rigorous standard of code quality and reliability, ensured by a comprehensive test suite of **192+ tests** covering all aspects of the application.
 
-![Tests](https://img.shields.io/badge/Tests-184%2B%20Passed-brightgreen.svg)
+![Tests](https://img.shields.io/badge/Tests-192%2B%20Passed-brightgreen.svg)
 ![RAGAS](https://img.shields.io/badge/RAGAS-97%25-green.svg)
 ![DeepEval](https://img.shields.io/badge/DeepEval-91%25-green.svg)
 ![Coverage](https://img.shields.io/badge/Coverage-90%25-green.svg)

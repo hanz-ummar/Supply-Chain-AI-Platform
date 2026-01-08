@@ -14,10 +14,12 @@ Open Claude Desktop settings and add this configuration:
 ```json
 {
   "mcpServers": {
-    "supply-chain": {
-      "command": "D:/AI Projects/Supply_Chain_Management/.venv/Scripts/python.exe",
-      "args": ["D:/AI Projects/Supply_Chain_Management/mcp_server.py"],
-      "env": {}
+    "supply-chain-v2": {
+      "command": "D:/AI Projects/Supply_Chain_PostgreSQL/.venv/Scripts/python.exe",
+      "args": ["D:/AI Projects/Supply_Chain_PostgreSQL/mcp_server.py"],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }
@@ -29,50 +31,34 @@ After saving the configuration, restart Claude Desktop.
 
 ### 4. Verify Connection
 
-In Claude Desktop, you should see the supply-chain server connected.
-Try asking: "What tools do you have for supply chain?"
+In Claude Desktop, you should see the `supply-chain-v2` server connected.
+Try asking: "What postgres tools are available?"
 
-## Available Tools
+## Available Tools (PostgreSQL Project)
 
 | Tool | Description |
 |------|-------------|
-| `query_supply_chain` | Search supply chain data |
-| `get_inventory_status` | Get inventory levels |
-| `get_supplier_info` | Get supplier performance |
-| `read_project_file` | Read project files |
-| `list_project_files` | List directory contents |
-| `get_chromadb_stats` | Get database statistics |
-
-## Available Resources
-
-| Resource | Description |
-|----------|-------------|
-| `readme://project` | Project documentation |
-| `docs://architecture` | System architecture |
-| `data://summary` | Data overview |
+| `query_supply_chain_pg` | Search supply chain data |
+| `get_inventory_status_pg` | Get inventory levels |
+| `get_supplier_info_pg` | Get supplier performance |
+| `read_project_file_pg` | Read project files |
+| `list_project_files_pg` | List directory contents |
+| `get_qdrant_stats_pg` | Get database statistics |
 
 ## Example Queries
 
-- "What does this project do?" (reads README)
-- "Which products are low stock?" (queries ChromaDB)
-- "Show me supplier performance data"
-- "What files are in the src folder?"
-- "How many documents are in ChromaDB?"
+- **Inventory**: "Use the postgres tools to check inventory levels for 'Drilling Equipment'."
+- **Suppliers**: "Find which suppliers have the highest defect rates using postgres data."
+- **Analysis**: "Analyze the risk factors for 'Global Energy Services' based on their recent quality history."
+- **System**: "List all files in the postgres project src directory and read the README."
 
 ## Troubleshooting
 
 ### Server Not Connecting
-1. Ensure Docker is running (ChromaDB + MinIO)
-2. Check MCP package is installed: `pip install mcp`
-3. Verify the path in config matches your project location
+1. **Run `start_mcp.bat`**: Ensure the terminal window says "Starting server loop...".
+2. **Check Logs**: The terminal uses a robust launcher that will print import errors directly.
+3. **Services**: Ensure Docker (Qdrant) and Ollama (`http://localhost:11434`) are running.
 
-### No Data Found
-1. Make sure you've run the analysis in Streamlit first
-2. Data must be embedded in ChromaDB before MCP can query it
-
-## Requirements
-
-- Docker Desktop (running)
-- ChromaDB container (port 8000)
-- MinIO container (port 9000)
-- Python virtual environment with MCP package
+### Performance Issues
+- If queries are slow, ensure Ollama has loaded the embedding model (first request takes 10-20s).
+- Run the Streamlit app (`start.bat`) first to populate the database if it is empty.

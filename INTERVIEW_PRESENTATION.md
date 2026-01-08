@@ -149,7 +149,15 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 ---
 
-## 8. Quality Metrics Summary (For Interview)
+## 8. Agentic Desktop Integration (Model Context Protocol) 🆕
+"We went beyond a web dashboard by implementing the **Model Context Protocol (MCP)**, allowing **Claude Desktop** to connect directly to our Supply Chain backend. This enables:
+- **Headless Operations:** Executives can query inventory/risk directly from their AI assistant without opening the dashboard.
+- **Cross-Application Intelligence:** Claude can read local project files, query the Qdrant database, and cross-reference with other tools seamlessly.
+- **Secure Local Execution:** The MCP server runs locally (PostgreSQL + Qdrant), ensuring sensitive supply chain data never leaves the secure environment."
+
+---
+
+## 9. Quality Metrics Summary (For Interview)
 
 | Metric | Value | Status |
 |--------|:-----:|:------:|

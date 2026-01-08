@@ -1,5 +1,5 @@
 @echo off
-title Supply Chain MCP Server
+title Supply Chain (PostgreSQL) - MCP Server
 color 0B
 
 echo.
@@ -55,6 +55,6 @@ echo.
 echo  ============================================================
 echo.
 
-.venv\Scripts\python.exe mcp_server.py
+.venv\Scripts\python.exe run_mcp_robust.py
 
 pause

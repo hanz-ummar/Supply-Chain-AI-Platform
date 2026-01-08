@@ -25,23 +25,47 @@ from mcp.types import (
     EmbeddedResource,
 )
 
-# Initialize MCP Server
-server = Server("supply-chain-mcp")
+# Logging setup
+import logging
+logging.basicConfig(
+    filename='mcp_debug.log', 
+    level=logging.DEBUG, 
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    force=True
+)
 
-# Ollama embedding helper
-async def get_ollama_embedding(text: str) -> list:
-    """Get embedding from Ollama bge-m3 model."""
-    async with httpx.AsyncClient(timeout=120.0) as client:
-        response = await client.post(
+# Initialize MCP Server
+server = Server("supply-chain-postgresql")
+
+# Ollama embedding helper (Synchronous wrapped in async)
+import requests
+
+def _get_ollama_embedding_sync(text: str) -> list:
+    """Synchronous call to Ollama."""
+    try:
+        logging.info(f"Ollama: Requesting embedding (sync)...")
+        response = requests.post(
             "http://localhost:11434/api/embeddings",
             json={
                 "model": "bge-m3:567m",
                 "prompt": text
-            }
+            },
+            timeout=30
         )
         if response.status_code == 200:
-            return response.json().get("embedding", [])
+            emb = response.json().get("embedding", [])
+            logging.info(f"Ollama: Success, len={len(emb)}")
+            return emb
+        else:
+            logging.error(f"Ollama: Error {response.status_code} - {response.text}")
+            return []
+    except Exception as e:
+        logging.error(f"Ollama: Exception: {e}")
         return []
+
+async def get_ollama_embedding(text: str) -> list:
+    """Get embedding from Ollama (run in thread to avoid blocking main loop)."""
+    return await asyncio.to_thread(_get_ollama_embedding_sync, text)
 
 # =============================================================================
 # RESOURCES - Static content Claude can read
@@ -132,8 +156,8 @@ async def list_tools():
     """List available tools."""
     return [
         Tool(
-            name="query_supply_chain",
-            description="Search supply chain data using natural language. Returns relevant inventory, supplier, and logistics information.",
+            name="query_supply_chain_pg",
+            description="Search the PostgreSQL Supply Chain project data using natural language.",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -151,8 +175,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="get_inventory_status",
-            description="Get current inventory status including low stock alerts and stock levels by product type.",
+            name="get_inventory_status_pg",
+            description="Get current inventory status from PostgreSQL project including low stock alerts.",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -164,8 +188,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="get_supplier_info",
-            description="Get supplier performance information including quality metrics and lead times.",
+            name="get_supplier_info_pg",
+            description="Get supplier performance from PostgreSQL project including quality metrics.",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -177,8 +201,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="get_sample_data",
-            description="Get sample records from the supply chain data to understand the data structure.",
+            name="get_sample_data_pg",
+            description="Get sample records from the PostgreSQL supply chain dataset.",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -191,8 +215,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="read_project_file",
-            description="Read a file from the project directory (code, config, docs).",
+            name="read_project_file_pg",
+            description="Read a file from the PostgreSQL project directory (code, config, docs).",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -205,8 +229,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="list_project_files",
-            description="List files in a project directory.",
+            name="list_project_files_pg",
+            description="List files in the PostgreSQL project directory.",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -219,8 +243,8 @@ async def list_tools():
             }
         ),
         Tool(
-            name="get_qdrant_stats",
-            description="Get statistics about the Qdrant vector database.",
+            name="get_qdrant_stats_pg",
+            description="Get statistics about the Qdrant vector database (PostgreSQL project).",
             inputSchema={
                 "type": "object",
                 "properties": {}
@@ -233,7 +257,7 @@ async def list_tools():
 async def call_tool(name: str, arguments: dict):
     """Execute a tool."""
     
-    if name == "query_supply_chain":
+    if name == "query_supply_chain_pg":
         query = arguments.get("query", "")
         n_results = arguments.get("n_results", 10)
         
@@ -247,14 +271,15 @@ async def call_tool(name: str, arguments: dict):
             from src.storage.qdrant_client import QdrantClient
             client = QdrantClient()
             
-            # Use the wrapper's query method
-            results = client.query(query_embeddings=[embedding], n_results=n_results)
+            # Optimizing for speed: Fetch fewer results
+            results = client.query(query_embeddings=[embedding], n_results=5)
             
             if results and results.get("success") and results["results"]["documents"]:
                 docs = results["results"]["documents"][0]
                 output = f"Found {len(docs)} results for '{query}':\n\n"
                 for i, doc in enumerate(docs, 1):
-                    output += f"{i}. {doc[:400]}\n\n"
+                    # TRUNCATE to prevent MCP payload overflow
+                    output += f"{i}. {doc[:500]}...\n\n"
                 return [TextContent(type="text", text=output)]
             else:
                 return [TextContent(type="text", text=f"No results found for '{query}'")]
@@ -262,7 +287,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error querying Qdrant: {str(e)}")]
     
-    elif name == "get_inventory_status":
+    elif name == "get_inventory_status_pg":
         product_type = arguments.get("product_type", "")
         
         try:
@@ -275,13 +300,14 @@ async def call_tool(name: str, arguments: dict):
             from src.storage.qdrant_client import QdrantClient
             client = QdrantClient()
             
-            results = client.query(query_embeddings=[embedding], n_results=15)
+            results = client.query(query_embeddings=[embedding], n_results=5)
             
             if results and results.get("success") and results["results"]["documents"]:
                 docs = results["results"]["documents"][0]
                 output = f"Inventory Status{f' for {product_type}' if product_type else ''}:\n\n"
                 for i, doc in enumerate(docs, 1):
-                    output += f"{i}. {doc[:350]}\n\n"
+                    # TRUNCATE to prevent MCP payload overflow
+                    output += f"{i}. {doc[:500]}...\n\n"
                 return [TextContent(type="text", text=output)]
             else:
                 return [TextContent(type="text", text="No inventory data found")]
@@ -289,7 +315,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error: {str(e)}")]
     
-    elif name == "get_supplier_info":
+    elif name == "get_supplier_info_pg":
         supplier_name = arguments.get("supplier_name", "")
         
         try:
@@ -302,13 +328,14 @@ async def call_tool(name: str, arguments: dict):
             from src.storage.qdrant_client import QdrantClient
             client = QdrantClient()
             
-            results = client.query(query_embeddings=[embedding], n_results=15)
+            results = client.query(query_embeddings=[embedding], n_results=5)
             
             if results and results.get("success") and results["results"]["documents"]:
                 docs = results["results"]["documents"][0]
                 output = f"Supplier Information{f' for {supplier_name}' if supplier_name else ''}:\n\n"
                 for i, doc in enumerate(docs, 1):
-                    output += f"{i}. {doc[:350]}\n\n"
+                    # TRUNCATE to prevent MCP payload overflow
+                    output += f"{i}. {doc[:500]}...\n\n"
                 return [TextContent(type="text", text=output)]
             else:
                 return [TextContent(type="text", text="No supplier data found")]
@@ -316,7 +343,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error: {str(e)}")]
     
-    elif name == "get_sample_data":
+    elif name == "get_sample_data_pg":
         count = arguments.get("count", 5)
         
         try:
@@ -344,7 +371,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error: {str(e)}")]
     
-    elif name == "read_project_file":
+    elif name == "read_project_file_pg":
         file_path = arguments.get("file_path", "")
         full_path = PROJECT_ROOT / file_path
         
@@ -363,7 +390,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error reading file: {str(e)}")]
     
-    elif name == "list_project_files":
+    elif name == "list_project_files_pg":
         directory = arguments.get("directory", "")
         target_dir = PROJECT_ROOT / directory if directory else PROJECT_ROOT
         
@@ -386,7 +413,7 @@ async def call_tool(name: str, arguments: dict):
         except Exception as e:
             return [TextContent(type="text", text=f"Error listing files: {str(e)}")]
     
-    elif name == "get_qdrant_stats":
+    elif name == "get_qdrant_stats_pg":
         try:
             from src.storage.qdrant_client import QdrantClient
             client = QdrantClient()

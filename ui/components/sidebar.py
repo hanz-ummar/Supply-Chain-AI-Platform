@@ -9,6 +9,7 @@ import pandas as pd
 from typing import Callable
 
 from src.config import settings
+from src.auth.authenticator import get_current_user
 
 
 def render_sidebar(
@@ -255,6 +256,10 @@ def render_sidebar(
         if df is not None or st.session_state.get("dataframe") is not None:
             st.markdown("---")
             
+            # Check user permissions
+            current_user = get_current_user()
+            can_analyze = current_user and current_user.can_run_analysis()
+            
             # Analysis controls in a styled box
             st.markdown("""
                 <div style="
@@ -282,16 +287,32 @@ def render_sidebar(
                     </p>
                 """, unsafe_allow_html=True)
             
-            analyze_clicked = st.button(
-                f"🚀 Run Analysis{skip_info}",
-                type="primary",
-                key="sidebar_run_analysis_btn",
-                use_container_width=True,
-                help="Run all AI agents to analyze the data",
-            )
-            
-            if analyze_clicked and on_analyze:
-                on_analyze()
+            # Only Admin/Manager can run analysis
+            if can_analyze:
+                analyze_clicked = st.button(
+                    f"🚀 Run Analysis{skip_info}",
+                    type="primary",
+                    key="sidebar_run_analysis_btn",
+                    use_container_width=True,
+                    help="Run all AI agents to analyze the data",
+                )
+                
+                if analyze_clicked and on_analyze:
+                    on_analyze()
+            else:
+                st.markdown("""
+                    <div style="
+                        background: #1e293b;
+                        border: 1px solid #f59e0b;
+                        border-radius: 8px;
+                        padding: 0.75rem;
+                        margin: 0.5rem 0;
+                    ">
+                        <p style="color: #f59e0b; margin: 0; font-size: 0.8rem;">
+                            🔒 Viewer Role: Analysis requires Manager or Admin access
+                        </p>
+                    </div>
+                """, unsafe_allow_html=True)
             
             # Clear Screen Button
             st.markdown("<br>", unsafe_allow_html=True)
@@ -334,89 +355,108 @@ def render_sidebar(
             </div>
         """, unsafe_allow_html=True)
         
-        # Initialize chat history
-        if "sidebar_chat_history" not in st.session_state:
-            st.session_state.sidebar_chat_history = []
+        # Check if user can use chat
+        current_user = get_current_user()
+        can_use_chat = current_user and current_user.can_use_chat()
         
-        # Chat container with scrollable height
-        chat_container = st.container(height=250)
-        
-        with chat_container:
-            if not st.session_state.sidebar_chat_history:
-                st.markdown("""
-                    <div style="text-align: center; color: #94a3b8; padding: 1rem; font-size: 0.8rem;">
-                        💬 Ask me about your data!
-                    </div>
-                """, unsafe_allow_html=True)
-            else:
-                # Use native Streamlit chat messages for full display
-                for msg in st.session_state.sidebar_chat_history:
-                    with st.chat_message(msg["role"]):
-                        # Escape $ to prevent LaTeX rendering
-                        content = msg["content"].replace('$', '\\$')
-                        st.markdown(content, unsafe_allow_html=False)
-        
-        # Create a placeholder for the latest response
-        response_placeholder = st.empty()
-        
-        # Chat input - process synchronously to avoid tab reset
-        chat_input = st.chat_input("Ask about your data...", key="sidebar_chat_input")
-        
-        if chat_input:
-            # Add user message to history
-            st.session_state.sidebar_chat_history.append({
-                "role": "user",
-                "content": chat_input
-            })
-            
-            # Show the user message in the response placeholder immediately
-            with response_placeholder.container():
-                with st.chat_message("user"):
-                    st.markdown(chat_input)
-                with st.chat_message("assistant"):
-                    with st.spinner("🤔 Thinking..."):
-                        try:
-                            from src.agents.chat_agent import get_chat_agent
-                            import re
-                            
-                            # Get context from session state
-                            processor = st.session_state.get("data_processor")
-                            agent_results = st.session_state.get("agent_results", {})
-                            data_context = {}
-                            if processor:
-                                # Merge overview and logistics to give ChatAgent full visibility
-                                data_context.update(processor.get_overview_stats())
-                                data_context.update(processor.get_logistics_data())
-                            
-                            chat_agent = get_chat_agent()
-                            response = chat_agent.chat(
-                                user_message=chat_input,
-                                data_context=data_context,
-                                agent_results=agent_results,
-                                conversation_history=st.session_state.sidebar_chat_history[:-1],
-                            )
-                            
-                            # Escape $ signs to prevent LaTeX rendering in Streamlit
-                            response = response.replace('$', '\\$')
-                            
-                        except Exception as e:
-                            response = f"Error: {str(e)}"
-                    
-                    # Display the response (replaces spinner)
-                    st.markdown(response)
-            
-            # Add assistant response to history for persistence
-            st.session_state.sidebar_chat_history.append({
-                "role": "assistant",
-                "content": response
-            })
-            # Note: No st.rerun() - tabs stay in place!
-        
-        # Clear chat button
-        if st.session_state.sidebar_chat_history:
-            if st.button("🗑️ Clear Chat", key="sidebar_clear_chat", use_container_width=True):
+        if not can_use_chat:
+            st.markdown("""
+                <div style="
+                    background: #1e293b;
+                    border: 1px solid #f59e0b;
+                    border-radius: 8px;
+                    padding: 0.75rem;
+                    margin: 0.5rem 0;
+                ">
+                    <p style="color: #f59e0b; margin: 0; font-size: 0.8rem;">
+                        🔒 Viewer Role: AI Chat requires Manager or Admin access
+                    </p>
+                </div>
+            """, unsafe_allow_html=True)
+        else:
+            # Initialize chat history
+            if "sidebar_chat_history" not in st.session_state:
                 st.session_state.sidebar_chat_history = []
-                st.rerun()
+            
+            # Chat container with scrollable height
+            chat_container = st.container(height=250)
+            
+            with chat_container:
+                if not st.session_state.sidebar_chat_history:
+                    st.markdown("""
+                        <div style="text-align: center; color: #94a3b8; padding: 1rem; font-size: 0.8rem;">
+                            💬 Ask me about your data!
+                        </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    # Use native Streamlit chat messages for full display
+                    for msg in st.session_state.sidebar_chat_history:
+                        with st.chat_message(msg["role"]):
+                            # Escape $ to prevent LaTeX rendering
+                            content = msg["content"].replace('$', '\\$')
+                            st.markdown(content, unsafe_allow_html=False)
+            
+            # Create a placeholder for the latest response
+            response_placeholder = st.empty()
+            
+            # Chat input - process synchronously to avoid tab reset
+            chat_input = st.chat_input("Ask about your data...", key="sidebar_chat_input")
+            
+            if chat_input:
+                # Add user message to history
+                st.session_state.sidebar_chat_history.append({
+                    "role": "user",
+                    "content": chat_input
+                })
+                
+                # Show the user message in the response placeholder immediately
+                with response_placeholder.container():
+                    with st.chat_message("user"):
+                        st.markdown(chat_input)
+                    with st.chat_message("assistant"):
+                        with st.spinner("🤔 Thinking..."):
+                            try:
+                                from src.agents.chat_agent import get_chat_agent
+                                import re
+                                
+                                # Get context from session state
+                                processor = st.session_state.get("data_processor")
+                                agent_results = st.session_state.get("agent_results", {})
+                                data_context = {}
+                                if processor:
+                                    # Merge overview and logistics to give ChatAgent full visibility
+                                    data_context.update(processor.get_overview_stats())
+                                    data_context.update(processor.get_logistics_data())
+                                
+                                chat_agent = get_chat_agent()
+                                response = chat_agent.chat(
+                                    user_message=chat_input,
+                                    data_context=data_context,
+                                    agent_results=agent_results,
+                                    conversation_history=st.session_state.sidebar_chat_history[:-1],
+                                )
+                                
+                                # Escape $ signs to prevent LaTeX rendering in Streamlit
+                                response = response.replace('$', '\\$')
+                                
+                            except Exception as e:
+                                response = f"Error: {str(e)}"
+                        
+                        # Display the response (replaces spinner)
+                        st.markdown(response)
+                
+                # Add assistant response to history for persistence
+                st.session_state.sidebar_chat_history.append({
+                    "role": "assistant",
+                    "content": response
+                })
+                # Note: No st.rerun() - tabs stay in place!
+            
+            # Clear chat button
+            if st.session_state.sidebar_chat_history:
+                if st.button("🗑️ Clear Chat", key="sidebar_clear_chat", use_container_width=True):
+                    st.session_state.sidebar_chat_history = []
+                    st.rerun()
         
         # =============================================
         # FOOTER - Clean and Professional

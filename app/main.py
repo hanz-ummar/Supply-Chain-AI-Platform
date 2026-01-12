@@ -32,6 +32,7 @@ from src.data.data_generator import generate_supply_chain_data
 from src.data.schema_validator import validate_csv
 from src.data.data_processor import DataProcessor
 from src.utils.helpers import logger
+from src.auth.authenticator import check_authentication, render_user_info_sidebar, get_current_user
 
 # Path to demo video
 DEMO_VIDEO_PATH = Path(__file__).parent.parent / "media" / "Supply_Chain_Intelligence.mp4"
@@ -310,6 +311,16 @@ def run_analysis():
 def main():
     """Main application entry point."""
     initialize_session_state()
+    
+    # 🔐 AUTHENTICATION CHECK - Must login before accessing app
+    if not check_authentication():
+        return  # Login page is rendered by check_authentication()
+    
+    # Render user info and logout button in sidebar
+    render_user_info_sidebar()
+    
+    # Get current user for role-based access
+    current_user = get_current_user()
     
     # Warmup disabled - uncomment below if you have enough RAM (16GB+)
     # warmup_llm()

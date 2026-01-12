@@ -28,6 +28,7 @@
 - [Installation](#-installation)
 - [Usage](#-usage)
 - [Features](#-features)
+- [Security & Authentication](#-security--authentication)
 - [Configuration](#-configuration)
 - [LLMOps & Observability](#-llmops--observability)
 - [Data Governance & Compliance](#-data-governance--compliance)
@@ -646,6 +647,38 @@ Navigate to **💬 AI Chat** tab and ask questions like:
 | **🐳 Dockerized** | Easy deployment with containers |
 
 ---
+
+## 🔐 Security & Authentication
+
+### Enterprise-Grade Access Control
+
+The platform implements **Role-Based Access Control (RBAC)** to protect sensitive supply chain data and ensure enterprise-grade security.
+
+### User Roles & Permissions
+
+| Role | Run Analysis | AI Chat | Export PDF | View Dashboard |
+|------|:------------:|:-------:|:----------:|:--------------:|
+| **Admin** | ✅ | ✅ | ✅ | ✅ |
+| **Manager** | ✅ | ✅ | ✅ | ✅ |
+| **Viewer** | ❌ | ❌ | ❌ | ✅ |
+
+### Security Features
+
+| Feature | Description |
+|---------|-------------|
+| **🔐 Login Screen** | Clean, professional authentication interface |
+| **👥 Role-Based Access** | Different permissions for different user types |
+| **🚪 Session Management** | Secure login/logout with session state |
+| **🔑 Password Hashing** | SHA-256 hashed passwords (not stored in plaintext) |
+| **🛡️ Feature Restrictions** | Viewers cannot run analysis or use AI chat |
+
+### Why This Matters for Enterprise
+
+This authentication system demonstrates:
+
+- **🔐 Security** – Not just coding, but protecting sensitive business data
+- **👥 Enterprise Patterns** – Role-Based Access Control (RBAC) is industry standard
+- **🏢 Real-World Thinking** – "Who should see what?" is a critical business question
 
 ## 🌍 Sharing the App (Remote Access)
 

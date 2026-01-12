@@ -18,9 +18,10 @@
 5. [Chaos Management & Robustness](#chaos-management--robustness)
 6. [AI-Powered Intelligence](#ai-powered-intelligence)
 7. [System Outputs & Deliverables](#system-outputs--deliverables)
-8. [Quality Assurance](#quality-assurance)
-9. [Business Value & ROI](#business-value--roi)
-10. [Conclusion](#conclusion)
+8. [Security & Authentication](#security--authentication)
+9. [Quality Assurance](#quality-assurance)
+10. [Business Value & ROI](#business-value--roi)
+11. [Conclusion](#conclusion)
 
 ---
 
@@ -386,6 +387,40 @@ For a typical dataset of 5,000 supply chain records, the system produces:
 - Filter and sort data tables
 - Ask follow-up questions via AI chat
 - Export insights for reporting
+
+---
+
+## 🔐 Security & Authentication
+
+### Enterprise-Grade Access Control
+
+The platform implements **Role-Based Access Control (RBAC)** to protect sensitive supply chain data and ensure enterprise-grade security.
+
+### User Roles & Permissions
+
+| Role | Run Analysis | AI Chat | Export PDF | View Dashboard |
+|------|:------------:|:-------:|:----------:|:--------------:|
+| **Admin** | ✅ | ✅ | ✅ | ✅ |
+| **Manager** | ✅ | ✅ | ✅ | ✅ |
+| **Viewer** | ❌ | ❌ | ❌ | ✅ |
+
+### Security Features
+
+| Feature | Description |
+|---------|-------------|
+| **🔐 Login Screen** | Clean, professional authentication interface |
+| **👥 Role-Based Access** | Different permissions for different user types |
+| **🚪 Session Management** | Secure login/logout with session state |
+| **🔑 Password Hashing** | SHA-256 hashed passwords (not stored in plaintext) |
+| **🛡️ Feature Restrictions** | Viewers cannot run analysis or use AI chat |
+
+### Why This Matters for Enterprise
+
+This authentication system demonstrates understanding of:
+
+- **🔐 Security** – Not just coding, but protecting sensitive business data
+- **👥 Enterprise Patterns** – Role-Based Access Control (RBAC) is industry standard
+- **🏢 Real-World Thinking** – "Who should see what?" is a critical business question
 
 ---
 

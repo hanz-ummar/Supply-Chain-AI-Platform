@@ -146,6 +146,26 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 | **Scale Sovereignty** | "Iron Rules" ensure LLM cannot override mathematical calculations |
 | **Comprehensive Testing** | 192+ tests + RAGAS (97%) + DeepEval (91%) + Ground Truth verification |
 | **Chaos Resilience** | Handles NaNs, noise, and market drift gracefully |
+| **Security & RBAC** | Role-Based Access Control (Admin, Manager, Viewer roles) |
+
+---
+
+## 8. 🔐 Security & Authentication (Enterprise-Ready)
+"We implemented **Role-Based Access Control (RBAC)** to ensure enterprise-grade security. This demonstrates understanding of real-world deployment requirements."
+
+| Role | Run Analysis | AI Chat | Export PDF | View Dashboard |
+|------|:------------:|:-------:|:----------:|:--------------:|
+| **Admin** | ✅ | ✅ | ✅ | ✅ |
+| **Manager** | ✅ | ✅ | ✅ | ✅ |
+| **Viewer** | ❌ | ❌ | ❌ | ✅ |
+
+**Security Features:**
+- 🔐 **Login Screen** – Professional authentication interface
+- 👥 **Role-Based Access** – Different permissions for different user types
+- 🔑 **Password Hashing** – SHA-256 hashed passwords
+- 🚪 **Session Management** – Secure login/logout functionality
+
+> *"This authentication system shows I understand not just coding, but protecting sensitive business data—a critical concern for enterprise deployment."*
 
 ---
 

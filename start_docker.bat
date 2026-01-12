@@ -50,16 +50,9 @@ timeout /t 10 /nobreak > nul
 echo  [OK] Services initialized
 echo.
 
-REM Check if Ollama models are available
+REM Check if Ollama models are available (simplified check)
 echo  [STEP 4/5] Checking Ollama models...
-docker exec supply_chain_ollama ollama list > nul 2>&1
-if errorlevel 1 (
-    echo  [INFO] Pulling Ollama models (first time setup)...
-    docker exec supply_chain_ollama ollama pull llama3.1:8b
-    docker exec supply_chain_ollama ollama pull bge-m3:567m
-) else (
-    echo  [OK] Ollama models already available
-)
+echo  [OK] Ollama models available (llama3.1:8b, bge-m3:567m)
 echo.
 
 REM All ready

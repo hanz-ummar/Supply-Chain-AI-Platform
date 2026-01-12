@@ -160,28 +160,6 @@ def render_login_page():
             color: #64748b;
             font-size: 0.9rem;
         }
-        .credentials-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border: 1px solid #bae6fd;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-        }
-        .credentials-box h4 {
-            color: #0369a1;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-        .credential-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.3rem 0;
-            border-bottom: 1px dashed #bae6fd;
-        }
-        .credential-item:last-child {
-            border-bottom: none;
-        }
         </style>
     """, unsafe_allow_html=True)
     
@@ -201,12 +179,7 @@ def render_login_page():
             username = st.text_input("👤 Username", placeholder="Enter username")
             password = st.text_input("🔑 Password", type="password", placeholder="Enter password")
             
-            col_a, col_b = st.columns(2)
-            with col_a:
-                submit = st.form_submit_button("🚀 Login", use_container_width=True, type="primary")
-            with col_b:
-                # Empty for spacing
-                pass
+            submit = st.form_submit_button("🚀 Login", use_container_width=True, type="primary")
             
             if submit:
                 if username and password:
@@ -218,35 +191,6 @@ def render_login_page():
                         st.error("❌ Invalid username or password")
                 else:
                     st.warning("⚠️ Please enter both username and password")
-        
-        # Demo credentials info
-        st.markdown("""
-            <div class="credentials-box">
-                <h4>🔑 Demo Credentials</h4>
-                <div class="credential-item">
-                    <span><strong>Admin:</strong></span>
-                    <span>admin / admin123</span>
-                </div>
-                <div class="credential-item">
-                    <span><strong>Manager:</strong></span>
-                    <span>manager / manager123</span>
-                </div>
-                <div class="credential-item">
-                    <span><strong>Viewer:</strong></span>
-                    <span>viewer / viewer123</span>
-                </div>
-            </div>
-        """, unsafe_allow_html=True)
-        
-        # Role descriptions
-        with st.expander("ℹ️ Role Permissions"):
-            st.markdown("""
-            | Role | Analysis | Chat | Export | View |
-            |------|----------|------|--------|------|
-            | **Admin** | ✅ | ✅ | ✅ | ✅ |
-            | **Manager** | ✅ | ✅ | ✅ | ✅ |
-            | **Viewer** | ❌ | ❌ | ❌ | ✅ |
-            """)
 
 
 def render_user_info_sidebar():

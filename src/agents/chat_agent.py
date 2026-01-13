@@ -71,6 +71,16 @@ class ChatAgent:
 
 7. WHEN DATA IS UNAVAILABLE: If the question asks for information NOT in MASTER DATA (e.g., competitors, future predictions), respond with:
    "🔍 This information is not available in the current dataset."
+
+8. DETAILED ANSWERS FOR "WHICH" AND "WHAT" QUESTIONS:
+   - When asked "Which suppliers..." → Give SPECIFIC SUPPLIER NAMES from the data, not just counts
+   - When asked "What items..." → Give SPECIFIC SKU EXAMPLES from the data, not just counts
+   - When asked "Who..." → Give SPECIFIC NAMES, not just counts
+   - Always include 3-5 specific examples when listing items or suppliers
+   - Format: "There are X items. Examples include: **SKU-123** (reason), **SKU-456** (reason)..."
+   
+   BAD ANSWER: "10 suppliers have quality issues."
+   GOOD ANSWER: "**10 suppliers** have quality issues. Top concerns include: **Australian Mining Supply** (2.1% defect rate), **Baker Hughes** (1.8% defect rate)..."
 """
 
     def get_rag_context(self, query: str, n_results: int = 3) -> str:

@@ -169,7 +169,24 @@ To a CFO, this platform isn't just a dashboard; it's a balance sheet improver:
 
 ---
 
-## 8. Agentic Desktop Integration (Model Context Protocol) 🆕
+## 9. 👍 User Feedback System (RLHF Lite)
+"We implemented a **user feedback loop** for continuous AI improvement. After each chat response, users can click 👍 or 👎. This feedback is stored in PostgreSQL for analysis."
+
+**How It Works:**
+```
+User asks question → AI responds → User clicks 👍/👎 → Saved to PostgreSQL → Admin reviews → Improve prompts
+```
+
+**Why It Matters:**
+- 🔄 **Continuous Improvement** – Real user feedback drives system enhancement
+- 📈 **Quality Monitoring** – Track AI performance over time
+- 🎯 **LLMOps Best Practice** – Industry standard for production AI
+
+> *"While full RLHF requires model fine-tuning, this 'RLHF Lite' approach allows prompt engineering based on real user feedback—practical and cost-effective."*
+
+---
+
+## 10. Agentic Desktop Integration (Model Context Protocol) 🆕
 "We went beyond a web dashboard by implementing the **Model Context Protocol (MCP)**, allowing **Claude Desktop** to connect directly to our Supply Chain backend. This enables:
 - **Headless Operations:** Executives can query inventory/risk directly from their AI assistant without opening the dashboard.
 - **Cross-Application Intelligence:** Claude can read local project files, query the Qdrant database, and cross-reference with other tools seamlessly.

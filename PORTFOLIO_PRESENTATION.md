@@ -424,6 +424,35 @@ This authentication system demonstrates understanding of:
 
 ---
 
+## 👍 User Feedback System (RLHF Lite)
+
+### Continuous Improvement through User Feedback
+
+The platform implements a **user feedback system** that enables continuous improvement of AI responses. This is a production-grade LLMOps pattern.
+
+### How It Works
+
+After each AI chat response, users can provide feedback:
+- **👍 Thumbs Up** – Response was helpful
+- **👎 Thumbs Down** – Response needs improvement
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **Feedback Buttons** | 👍/👎 buttons after each response |
+| **PostgreSQL Storage** | All feedback saved to `ai_feedback` table |
+| **User Context** | Stores user role and session ID |
+| **Analytics Ready** | Query patterns in negative feedback |
+
+### Why This Matters
+
+- **🔄 Continuous Improvement** – Real user feedback drives system enhancement
+- **📈 Quality Monitoring** – Track AI performance over time
+- **🎯 LLMOps Best Practice** – Industry standard for production AI
+
+---
+
 ## ✅ Quality Assurance
 
 ### Comprehensive Testing

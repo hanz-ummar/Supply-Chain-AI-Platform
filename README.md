@@ -680,6 +680,57 @@ This authentication system demonstrates:
 - **👥 Enterprise Patterns** – Role-Based Access Control (RBAC) is industry standard
 - **🏢 Real-World Thinking** – "Who should see what?" is a critical business question
 
+---
+
+## 👍 User Feedback System (RLHF Lite)
+
+### Continuous Improvement through User Feedback
+
+The platform implements a **user feedback system** that enables continuous improvement of AI responses. This is a production-grade LLMOps pattern.
+
+### How It Works
+
+```
+User asks question → AI responds
+          ↓
+User clicks 👍 or 👎
+          ↓
+Feedback saved to PostgreSQL (ai_feedback table)
+          ↓
+Admin reviews negative feedback
+          ↓
+Improve prompts/context → Better answers
+```
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **👍 Thumbs Up** | Mark response as helpful |
+| **👎 Thumbs Down** | Mark response as unhelpful |
+| **💾 PostgreSQL Storage** | All feedback saved with context |
+| **📊 Analytics Ready** | Query feedback for patterns |
+
+### Database Schema
+
+```sql
+CREATE TABLE ai_feedback (
+    id SERIAL PRIMARY KEY,
+    user_question TEXT NOT NULL,
+    ai_response TEXT NOT NULL,
+    feedback_type VARCHAR(10),  -- 'positive' or 'negative'
+    user_role VARCHAR(50),
+    session_id VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### Why This Matters
+
+- **🔄 Continuous Improvement** – Real user feedback drives system enhancement
+- **📈 Quality Monitoring** – Track AI performance over time
+- **🎯 LLMOps Best Practice** – Industry standard for production AI
+
 ## 🌍 Sharing the App (Remote Access)
 
 You can easily share the application with colleagues or access it from another device using **ngrok**. This creates a secure, temporary public URL.

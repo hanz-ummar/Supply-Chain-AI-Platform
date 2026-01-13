@@ -450,12 +450,64 @@ def render_sidebar(
                     "role": "assistant",
                     "content": response
                 })
+                
+                # Store last Q&A for feedback
+                st.session_state["last_chat_question"] = chat_input
+                st.session_state["last_chat_response"] = response
+                st.session_state["show_feedback_buttons"] = True
                 # Note: No st.rerun() - tabs stay in place!
+            
+            # Show feedback buttons for last response
+            if st.session_state.get("show_feedback_buttons") and st.session_state.sidebar_chat_history:
+                st.markdown("""
+                    <p style="color: #94a3b8; font-size: 0.75rem; margin: 0.5rem 0 0.25rem;">
+                        Was this response helpful?
+                    </p>
+                """, unsafe_allow_html=True)
+                
+                col_up, col_down = st.columns(2)
+                
+                with col_up:
+                    if st.button("👍", key="feedback_positive", use_container_width=True, help="Good answer"):
+                        try:
+                            from src.feedback.feedback_manager import save_feedback
+                            current_user = get_current_user()
+                            user_role = current_user.role.value if current_user else "unknown"
+                            
+                            save_feedback(
+                                user_question=st.session_state.get("last_chat_question", ""),
+                                ai_response=st.session_state.get("last_chat_response", ""),
+                                feedback_type="positive",
+                                user_role=user_role
+                            )
+                            st.session_state["show_feedback_buttons"] = False
+                            st.toast("👍 Thanks for your feedback!", icon="✅")
+                        except Exception as e:
+                            st.error(f"Failed to save feedback: {e}")
+                
+                with col_down:
+                    if st.button("👎", key="feedback_negative", use_container_width=True, help="Bad answer"):
+                        try:
+                            from src.feedback.feedback_manager import save_feedback
+                            current_user = get_current_user()
+                            user_role = current_user.role.value if current_user else "unknown"
+                            
+                            save_feedback(
+                                user_question=st.session_state.get("last_chat_question", ""),
+                                ai_response=st.session_state.get("last_chat_response", ""),
+                                feedback_type="negative",
+                                user_role=user_role
+                            )
+                            st.session_state["show_feedback_buttons"] = False
+                            st.toast("👎 Thanks! We'll improve this.", icon="📝")
+                        except Exception as e:
+                            st.error(f"Failed to save feedback: {e}")
             
             # Clear chat button
             if st.session_state.sidebar_chat_history:
                 if st.button("🗑️ Clear Chat", key="sidebar_clear_chat", use_container_width=True):
                     st.session_state.sidebar_chat_history = []
+                    st.session_state["show_feedback_buttons"] = False
                     st.rerun()
         
         # =============================================

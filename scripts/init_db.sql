@@ -34,3 +34,34 @@ CREATE INDEX IF NOT EXISTS idx_supply_chain_product_type ON supply_chain_data(pr
 -- Grant permissions
 GRANT ALL PRIVILEGES ON TABLE supply_chain_data TO postgres;
 GRANT USAGE, SELECT ON SEQUENCE supply_chain_data_id_seq TO postgres;
+
+-- ============================================
+-- AI Feedback Table for RLHF Lite
+-- Stores user feedback on AI chat responses
+-- ============================================
+
+CREATE TABLE IF NOT EXISTS ai_feedback (
+    id SERIAL PRIMARY KEY,
+    
+    -- The conversation
+    user_question TEXT NOT NULL,
+    ai_response TEXT NOT NULL,
+    
+    -- Feedback
+    feedback_type VARCHAR(10) NOT NULL CHECK (feedback_type IN ('positive', 'negative')),
+    
+    -- Context
+    user_role VARCHAR(50),
+    session_id VARCHAR(100),
+    
+    -- Timestamps
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create index for faster feedback analysis
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_type ON ai_feedback(feedback_type);
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_created ON ai_feedback(created_at);
+
+-- Grant permissions
+GRANT ALL PRIVILEGES ON TABLE ai_feedback TO postgres;
+GRANT USAGE, SELECT ON SEQUENCE ai_feedback_id_seq TO postgres;

@@ -90,7 +90,7 @@ class AppSettings(BaseSettings):
     
     # App Info
     app_name: str = Field(default="Supply Chain Intelligence Platform")
-    app_version: str = Field(default="1.0.0")
+    app_version: str = Field(default="2.0.0")
     debug_mode: bool = Field(default=False)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = Field(default="INFO")
     

@@ -58,8 +58,8 @@ DEFAULT_USERS = {
         "role": UserRole.MANAGER,
         "display_name": "Supply Chain Manager"
     },
-    "viewer": {
-        "password_hash": hashlib.sha256("viewer123".encode()).hexdigest(),
+    "user": {
+        "password_hash": hashlib.sha256("user123".encode()).hexdigest(),
         "role": UserRole.VIEWER,
         "display_name": "Report Viewer"
     }

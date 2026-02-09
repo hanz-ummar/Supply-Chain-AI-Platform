@@ -558,7 +558,7 @@ class DataProcessor:
         # Pass rate by product type
         pass_rate_by_type = (
             self.df.groupby("product_type")
-            .apply(lambda x: (x["inspection_results"].str.lower() == "pass").mean() * 100)
+            .apply(lambda x: (x["inspection_results"].str.lower() == "pass").mean() * 100, include_groups=False)
             .round(1)
             .to_dict()
         )

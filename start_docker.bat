@@ -32,7 +32,7 @@ echo            - Streamlit (Web App)
 echo.
 echo  This may take a few minutes on first run...
 echo.
-docker-compose up -d
+docker-compose up -d --build
 if errorlevel 1 (
     echo.
     echo  [ERROR] Failed to start Docker services!

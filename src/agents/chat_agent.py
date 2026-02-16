@@ -209,6 +209,27 @@ class ChatAgent:
         if "shipping_cost_by_carrier" in data_context and data_context["shipping_cost_by_carrier"]:
             lines.append("\n[CARRIER_COSTS - Use for carrier/shipping cost questions]")
             lines.append(f"- SHIPPING COST BY CARRIER: {data_context['shipping_cost_by_carrier']}")
+        
+        # === CRITICAL: Dedicated anomaly section so LLM never misses it ===
+        lines.append("\n[ANOMALY_DETECTION - Z-Score Statistical Analysis (threshold > 2.0 standard deviations)]")
+        lines.append("- METHOD: Z-score anomaly detection identifies data points that deviate significantly from the mean")
+        
+        anomaly_keys = {
+            "defect_rate_anomalies": "DEFECT RATE ANOMALIES",
+            "shipping_cost_anomalies": "SHIPPING COST ANOMALIES",
+            "shipping_time_anomalies": "SHIPPING TIME ANOMALIES",
+            "manufacturing_cost_anomalies": "MANUFACTURING COST ANOMALIES",
+            "quality_anomalies_count": "QUALITY ANOMALIES (HIGH-RISK ITEMS)",
+        }
+        for key, label in anomaly_keys.items():
+            val = data_context.get(key, None)
+            if val is not None and val != "N/A":
+                lines.append(f"- {label}: **{val:,} anomalies detected** (Z-score > 2.0)")
+        
+        # Add anomalous supplier detail
+        anomalous_suppliers = data_context.get("anomalous_defect_suppliers", "")
+        if anomalous_suppliers:
+            lines.append(f"- ANOMALOUS DEFECT SUPPLIERS: {anomalous_suppliers}")
                 
         return "\n".join(lines)
 

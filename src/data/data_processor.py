@@ -187,8 +187,12 @@ class DataProcessor:
             "most_expensive_carrier_avg_cost": most_expensive_carrier_cost,
             "cheapest_carrier": cheapest_carrier,
             "cheapest_carrier_avg_cost": cheapest_carrier_cost,
-            # Shipping anomalies (Z-score > 2.0)
+            # Anomaly counts (Z-score > 2.0)
             "shipping_cost_anomalies": int(((self.df["shipping_costs"] - self.df["shipping_costs"].mean()).abs() / (self.df["shipping_costs"].std() + 0.001) > 2.0).sum()),
+            "shipping_time_anomalies": int(((self.df["shipping_times"] - self.df["shipping_times"].mean()).abs() / (self.df["shipping_times"].std() + 0.001) > 2.0).sum()),
+            "defect_rate_anomalies": anomalies_count,
+            "manufacturing_cost_anomalies": int(((self.df["manufacturing_costs"] - self.df["manufacturing_costs"].mean()).abs() / (self.df["manufacturing_costs"].std() + 0.001) > 2.0).sum()),
+            "anomalous_defect_suppliers": self._get_anomalous_defect_suppliers(),
             "stockout_risk_items": low_stock_count,
             # Supplier stats
             "volume_leader_vend": top_supplier,
@@ -917,6 +921,23 @@ class DataProcessor:
         supplier_defects = self.df.groupby("supplier_name")["defect_rates"].mean().nlargest(5)
         items = [f"{name}: {rate:.2f}%" for name, rate in supplier_defects.items()]
         return "; ".join(items)
+    
+    def _get_anomalous_defect_suppliers(self) -> str:
+        """Get suppliers with anomalous defect rates (Z-score > 2.0)."""
+        supplier_defects = self.df.groupby("supplier_name")["defect_rates"].mean()
+        mean_defect = supplier_defects.mean()
+        std_defect = supplier_defects.std()
+        if std_defect > 0:
+            z_scores = ((supplier_defects - mean_defect) / std_defect).abs()
+            anomalous = z_scores[z_scores > 2.0]
+            if len(anomalous) > 0:
+                items = [f"{name}: {supplier_defects[name]:.2f}% (Z-score: {z:.1f})" 
+                         for name, z in anomalous.nlargest(5).items()]
+                return "; ".join(items)
+        # If no supplier-level anomalies, show the worst ones for context
+        worst = supplier_defects.nlargest(3)
+        items = [f"{name}: {rate:.2f}%" for name, rate in worst.items()]
+        return "No supplier-level outliers, but highest defect rates: " + "; ".join(items)
     
     def _calculate_health_score(self) -> float:
         """Calculate overall supply chain health score (0-100)."""

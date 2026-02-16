@@ -900,7 +900,7 @@ class DataProcessor:
     def _get_worst_suppliers(self, n: int = 5) -> str:
         """Get worst N suppliers by defect rate as formatted string."""
         supplier_defects = self.df.groupby("supplier_name")["defect_rates"].mean().nlargest(n)
-        items = [f"{name}: {rate:.2f}% defect rate" for name, rate in supplier_defects.items()]
+        items = [f"{name}: {rate:.4f}% defect rate" for name, rate in supplier_defects.items()]
         return "; ".join(items)
     
     def _get_cost_by_carrier(self) -> str:
@@ -917,9 +917,9 @@ class DataProcessor:
         return "; ".join(items)
     
     def _get_defect_by_supplier(self) -> str:
-        """Get defect rate by supplier (top 5 worst)."""
+        """Get defect rate by supplier (top 5 worst, ranked highest first)."""
         supplier_defects = self.df.groupby("supplier_name")["defect_rates"].mean().nlargest(5)
-        items = [f"{name}: {rate:.2f}%" for name, rate in supplier_defects.items()]
+        items = [f"{name}: {rate:.4f}%" for name, rate in supplier_defects.items()]
         return "; ".join(items)
     
     def _get_anomalous_defect_suppliers(self) -> str:

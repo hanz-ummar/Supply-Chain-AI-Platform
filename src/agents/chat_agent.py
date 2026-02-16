@@ -81,6 +81,22 @@ class ChatAgent:
    
    BAD ANSWER: "10 suppliers have quality issues."
    GOOD ANSWER: "**10 suppliers** have quality issues. Top concerns include: **Australian Mining Supply** (2.1% defect rate), **Baker Hughes** (1.8% defect rate)..."
+
+9. SUPPLIER DEFECT RATE QUESTIONS:
+   - The [SUPPLIER_QUALITY] section lists suppliers RANKED from HIGHEST to LOWEST defect rate.
+   - The FIRST supplier listed IS the one with the highest defect rate. ALWAYS name them.
+   - NEVER say "None" or "No supplier stands out." The data ALWAYS has a highest - name it.
+   - BAD: "No single supplier has a high defect rate."
+   - GOOD: "**Nordic Offshore Supply** has the highest defect rate at **0.82%**, followed by..."
+
+10. RISK QUESTIONS:
+   - When asked about "risks" or "top risks", use ALL of these from MASTER DATA:
+     a) SINGLE SOURCE COUNT (critical supply dependency risk)
+     b) OUT OF STOCK ITEMS (immediate availability risk)
+     c) STOCKOUT RISK ITEMS (upcoming availability risk)
+     d) ANOMALY DETECTION counts (quality and logistics risk)
+     e) SUPPLY CHAIN HEALTH SCORE (overall risk indicator)
+   - Categorize risks as Critical, High, and Medium priority.
 """
 
     def get_rag_context(self, query: str, n_results: int = 3) -> str:
@@ -200,10 +216,11 @@ class ChatAgent:
             if k in data_context and data_context[k]:
                 lines.append(f"- {k.replace('_', ' ').upper()}: {data_context[k]}")
         
-        # Add defect rate by supplier if available 
+        # Add defect rate by supplier - RANKED highest to lowest so LLM can identify the worst
         if "defect_rate_by_supplier" in data_context and data_context["defect_rate_by_supplier"]:
-            lines.append("\n[SUPPLIER_QUALITY - Use for quality/defect questions]")
-            lines.append(f"- DEFECT RATE BY SUPPLIER: {data_context['defect_rate_by_supplier']}")
+            lines.append("\n[SUPPLIER_QUALITY - Ranked HIGHEST to LOWEST defect rate. First listed = WORST quality]")
+            lines.append(f"- DEFECT RATE BY SUPPLIER (highest first): {data_context['defect_rate_by_supplier']}")
+            lines.append("- NOTE: The FIRST supplier listed above has the HIGHEST defect rate. Use this for 'worst quality' or 'highest defect' questions.")
             
         # Add carrier cost breakdown if available
         if "shipping_cost_by_carrier" in data_context and data_context["shipping_cost_by_carrier"]:
@@ -230,6 +247,24 @@ class ChatAgent:
         anomalous_suppliers = data_context.get("anomalous_defect_suppliers", "")
         if anomalous_suppliers:
             lines.append(f"- ANOMALOUS DEFECT SUPPLIERS: {anomalous_suppliers}")
+        
+        # === RISK SUMMARY: Aggregate all risk indicators for comprehensive risk answers ===
+        lines.append("\n[RISK_SUMMARY - Use this for any 'risk', 'top risks', 'biggest threats' questions]")
+        risk_items = [
+            ("single_source_count", "CRITICAL: Single-source dependency", "{:,} items rely on only 1 supplier"),
+            ("out_of_stock_items", "HIGH: Out of stock", "{:,} items currently unavailable"),
+            ("stockout_risk_items", "HIGH: Stockout risk", "{:,} items at risk of running out"),
+            ("defect_rate_anomalies", "HIGH: Quality anomalies", "{:,} items with anomalous defect rates (Z>2.0)"),
+            ("shipping_cost_anomalies", "MEDIUM: Shipping cost anomalies", "{:,} shipments with unusual costs (Z>2.0)"),
+            ("shipping_time_anomalies", "MEDIUM: Shipping time anomalies", "{:,} shipments with unusual delays (Z>2.0)"),
+        ]
+        for key, label, fmt in risk_items:
+            val = data_context.get(key, None)
+            if val is not None and val != "N/A" and isinstance(val, (int, float)) and val > 0:
+                lines.append(f"- {label}: {fmt.format(int(val))}")
+        health = data_context.get("supply_chain_health_score", None)
+        if health is not None:
+            lines.append(f"- OVERALL HEALTH SCORE: {health:.1f}/100")
                 
         return "\n".join(lines)
 

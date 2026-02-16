@@ -198,6 +198,8 @@ class ChatAgent:
                             lines.append(f"- {display_label}: **${val:,.2f} USD**")
                     elif "ratio" in k or "score" in k:
                         lines.append(f"- {display_label}: **{val:.2f}**")
+                    elif k in ("highest_defect_rate", "lowest_defect_rate"):
+                        lines.append(f"- {display_label}: **{val:.4f}%**")
                     elif "rate" in k or "percentage" in k or "estimate" in k:
                         lines.append(f"- {display_label}: **{val:.2f}%**")
                     elif ("time" in k or "days" in k) and "estimate" not in k:

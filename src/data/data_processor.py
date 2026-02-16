@@ -222,6 +222,11 @@ class DataProcessor:
             "shipping_cost_by_carrier": self._get_cost_by_carrier(),
             "revenue_by_product_type": self._get_revenue_by_product_type(),
             "defect_rate_by_supplier": self._get_defect_by_supplier(),
+            # Explicit supplier quality leaders (single values for LLM clarity)
+            "supplier_with_highest_defect_rate": self.df.groupby("supplier_name")["defect_rates"].mean().idxmax(),
+            "highest_defect_rate": float(self.df.groupby("supplier_name")["defect_rates"].mean().max()),
+            "supplier_with_lowest_defect_rate": self.df.groupby("supplier_name")["defect_rates"].mean().idxmin(),
+            "lowest_defect_rate": float(self.df.groupby("supplier_name")["defect_rates"].mean().min()),
             # Supply chain health metrics
             "supply_chain_health_score": self._calculate_health_score(),
             "inventory_turnover_ratio": self._calculate_inventory_turnover(),

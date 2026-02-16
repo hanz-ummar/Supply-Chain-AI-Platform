@@ -162,6 +162,8 @@ class ChatAgent:
                 "volume_leader_vend", "volume_leader_units", "volume_leader_revenue", 
                 "supplier_with_longest_lead_time", "longest_lead_time_days",
                 "supplier_with_shortest_lead_time", "shortest_lead_time_days",
+                "supplier_with_highest_defect_rate", "highest_defect_rate",
+                "supplier_with_lowest_defect_rate", "lowest_defect_rate",
                 "top_selling_product_sku", "top_selling_product_units",
                 "top_revenue_customer_segment", "top_segment_revenue"
             ],

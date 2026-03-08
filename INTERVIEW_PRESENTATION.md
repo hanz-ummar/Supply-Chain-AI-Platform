@@ -2,7 +2,7 @@ SUPPLY CHAIN INTELLIGENCE PLATFORM
 Lead Data Scientist -- TASMU Interview Presentation Script
 
 Last Updated: February 15, 2026
-Status: Production Ready, 192+ Tests, 97 percent RAGAS Score, 91 percent DeepEval Score
+Status: Production Ready, 188+ Tests, 97 percent RAGAS Score, 100 percent DeepEval Pass Rate
 Target Role: Lead Data Scientist -- TASMU Platform, Doha, Qatar
 
 
@@ -54,7 +54,7 @@ To manage complexity, we designed 7 specialized agents.
 
 The Forecast Agent handles demand prediction using Prophet time-series with 30-day trends. The Inventory Agent handles stock optimization with reorder points and safety stock calculations. The Supplier Agent handles vendor performance through quality scoring and lead time reliability. The Logistics Agent handles transportation with route costs and carrier efficiency. The Manufacturing Agent handles production quality with pass rates and defect analysis. The Risk Agent handles vulnerability detection, identifying single-source dependencies and stockout risk. The Procurement Agent handles purchase planning with urgency scoring and bulk opportunities.
 
-Crucially, these agents share a unified state. We use LlamaIndex for the RAG pipeline and LangGraph for multi-agent orchestration. This means they do not work in silos. If the Forecast Agent predicts a demand spike, the Inventory Agent immediately sees it and adjusts reorder points dynamically.
+These 7 agents run independently in parallel using a Fan-Out/Fan-In orchestration pattern. We use LlamaIndex for the RAG pipeline and LangGraph for multi-agent orchestration. Each agent analyzes its own domain for speed and fault tolerance -- if one agent fails, the other 6 still produce results, with automatic retry logic. After all 7 complete, a Summary Agent synthesizes their findings into a unified executive narrative, connecting insights across domains. For example, if the Forecast Agent detects a demand spike and the Inventory Agent flags low stock on the same product category, the Summary Agent connects these into a prioritized action alert.
 
 TECHNICAL STACK
 
@@ -66,7 +66,7 @@ CI/CD AND MLOPS PIPELINE
 
 We implemented a full CI/CD pipeline using GitHub Actions to ensure production reliability.
 
-For automated testing, we run 184 plus tests using pytest covering schema validation, unit tests, and integration tests. For model evaluation, we run RAGAS and DeepEval on every deployment to check faithfulness scoring. For container builds, we use Docker with docker-compose for reproducible environments. For deployment validation, we run end-to-end smoke tests against live services.
+For automated testing, we run 188 plus tests using pytest covering schema validation, unit tests, integration tests, and end-to-end workflow tests. For model evaluation, we run RAGAS and DeepEval on every deployment to check faithfulness scoring. For container builds, we use Docker with docker-compose for reproducible environments. For deployment validation, we run end-to-end smoke tests against live services.
 
 Every code change triggers automated testing, RAGAS evaluation, and DeepEval safety checks before it reaches production. If faithfulness drops below 90 percent, the pipeline blocks deployment.
 
@@ -87,7 +87,7 @@ Layer 4 is Automated Auditing. We use RAGAS to verify faithfulness and DeepEval 
 
 MODEL MONITORING AND DRIFT DETECTION
 
-We monitor faithfulness drift through RAGAS scoring on every deployment with a threshold of 90 percent minimum. We track response latency with a service level objective of full analysis under 3 minutes. We monitor embedding throughput through incremental sync tracking at 38,000 rows per second. We check safety drift through DeepEval with hallucination below 10 percent and toxicity below 20 percent. And we run A/B model testing, comparing Llama 3.1 8B against larger models to evaluate faithfulness versus latency trade-offs.
+We monitor faithfulness drift through RAGAS scoring on every deployment with a threshold of 90 percent minimum. We track response latency with a service level objective of full analysis under 3 minutes. We monitor embedding throughput through incremental sync tracking at 38,000 embeddings per second. We check safety drift through DeepEval with 17 automated safety tests covering hallucination, toxicity, and bias -- all must pass before deployment. The architecture also supports A/B model testing, allowing us to swap Llama 3.1 8B for larger models and compare faithfulness versus latency trade-offs through our RAGAS pipeline.
 
 Drift management is built into the lifecycle, not treated as post-production firefighting. We track service level objectives and trigger alerts when metrics degrade.
 
@@ -97,7 +97,7 @@ We use the DARC Framework. D is for Discover, where Langfuse handles logging for
 
 TRUST METRICS
 
-Our RAGAS Score is 97 percent, which is excellent. The DeepEval Score is 91 percent, also excellent. The hallucination rate is 6 percent, well within threshold. Toxicity is at 16 percent and bias at 22 percent, both within acceptable enterprise thresholds.
+Our RAGAS Score is 97 percent, which is rated Excellent. Faithfulness is at 95 percent and Answer Relevancy is at 98 percent. DeepEval runs 17 automated safety tests covering hallucination detection, toxicity, bias, regression safety, and data grounding -- all 17 pass with a 100 percent pass rate. Math accuracy is at 100 percent, verified through Golden Dataset ground truth tests.
 
 
 ========================================
@@ -119,7 +119,7 @@ Let me show you the impact, because this is what matters to stakeholders.
 
 OPERATIONAL VELOCITY
 
-We reduced the analysis cycle from 5 days to 3 minutes. That is a 98 percent reduction. We shifted the analytics team from being data hunters to strategic decision-makers. The system processes 38,000 rows per second.
+We reduced the analysis cycle from 5 days to 3 minutes. That is a 98 percent reduction. We shifted the analytics team from being data hunters to strategic decision-makers. The data pipeline processes 38,000 embeddings per second for vector indexing, and the complete AI analysis across all 7 agents completes in under 3 minutes.
 
 FINANCIAL PRECISION -- WHY THE CFO CARES
 
@@ -166,7 +166,7 @@ While this was built for supply chain, the architecture is directly transferable
 
 Our anomaly detection using Z-score plus LLM reasoning can monitor IoT sensor streams and detect infrastructure anomalies in real-time.
 
-Our multi-agent orchestration with 7 agents sharing state can power a city-level intelligence system where agents monitor traffic, utilities, and public services.
+Our multi-agent orchestration with 7 parallel agents and Fan-Out/Fan-In synthesis can power a city-level intelligence system where agents monitor traffic, utilities, and public services.
 
 Our predictive forecasting using Prophet can handle demand forecasting for urban services and energy consumption patterns.
 
@@ -295,7 +295,7 @@ QUESTION: How do you handle model drift?
 
 For classical ML, we use statistical distribution shift detection, forecast error trend monitoring, anomaly detection frequency tracking, and Evidently AI for data and target drift in my Predictive Risk project.
 
-For GenAI and LLMs, we use RAGAS faithfulness scoring on every deployment with a minimum threshold of 90 percent. We run DeepEval safety checks for hallucination, toxicity, and bias. We monitor response stability via Langfuse. And we conduct A/B testing across model configurations, comparing 8 billion parameter models against 20 billion parameter models.
+For GenAI and LLMs, we use RAGAS faithfulness scoring on every deployment with a minimum threshold of 90 percent. We run DeepEval with 17 automated safety checks for hallucination, toxicity, and bias -- all must pass before deployment. We monitor response stability via Langfuse tracing. The architecture supports A/B testing across model configurations, allowing comparison of 8 billion parameter models against larger models for faithfulness versus latency trade-offs.
 
 Drift management is built into the CI/CD lifecycle -- automated, continuous, and gated.
 

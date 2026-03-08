@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-15T08:59:00.929139",
+  "generated_at": "2026-03-02T13:28:31.051115",
   "row_count": 25000,
   "overview": {
     "total_rows": 25000,
@@ -40,6 +40,10 @@
     "cheapest_carrier": "Maersk Energy",
     "cheapest_carrier_avg_cost": 358.3465147010241,
     "shipping_cost_anomalies": 781,
+    "shipping_time_anomalies": 1033,
+    "defect_rate_anomalies": 1098,
+    "manufacturing_cost_anomalies": 1626,
+    "anomalous_defect_suppliers": "No supplier-level outliers, but highest defect rates: Nordic Offshore Supply: 0.74%; Brazilian Energy Partners: 0.74%; Alberta Field Services: 0.74%",
     "stockout_risk_items": 8410,
     "volume_leader_vend": "Global Energy Services",
     "volume_leader_units": 6895229,
@@ -59,10 +63,14 @@
     "top_5_suppliers_by_revenue": "1. Global Energy Services ($2,007,659,259.19 USD) | 2. North Sea Logistics ($1,974,858,521.52 USD) | 3. Australian Mining Supply ($1,967,902,463.95 USD) | 4. Middle East Procurement ($1,967,631,083.64 USD) | 5. Asia Pacific Drilling ($1,960,257,619.27 USD)",
     "top_5_suppliers_by_volume": "1. Global Energy Services (6,895,229 units) | 2. Asia Pacific Drilling (6,735,789 units) | 3. Australian Mining Supply (6,681,769 units) | 4. Middle East Procurement (6,433,384 units) | 5. Alberta Field Services (6,333,091 units)",
     "top_5_routes_by_cost": "Houston -> Aberdeen: $149,498,325.55; Dammam -> Shanghai: $149,008,030.22; Rotterdam -> Singapore: $146,809,609.53; Stavanger -> Aberdeen: $145,943,704.67; Mumbai -> Perth: $145,061,633.41",
-    "bottom_5_suppliers_by_quality": "Nordic Offshore Supply: 0.74% defect rate; Brazilian Energy Partners: 0.74% defect rate; Alberta Field Services: 0.74% defect rate; Texas Oilfield Supplies: 0.74% defect rate; Middle East Procurement: 0.74% defect rate",
+    "bottom_5_suppliers_by_quality": "Nordic Offshore Supply: 0.7403% defect rate; Brazilian Energy Partners: 0.7402% defect rate; Alberta Field Services: 0.7397% defect rate; Texas Oilfield Supplies: 0.7395% defect rate; Middle East Procurement: 0.7391% defect rate",
     "shipping_cost_by_carrier": "Baker Hughes Transport: Total $1,286,711.03, Avg $404.24; DB Schenker: Total $1,287,133.40, Avg $414.67; DHL Industrial: Total $1,226,544.13, Avg $403.34; FedEx Freight: Total $1,245,119.20, Avg $393.40; Halliburton Logistics: Total $1,210,081.73, Avg $391.49; Knight Transport: Total $1,341,323.21, Avg $422.20; Maersk Energy: Total $1,084,714.90, Avg $358.35; Schlumberger Shipping: Total $1,305,168.79, Avg $406.34",
     "revenue_by_product_type": "Electrical Components: $2,488,178,469.75; Chemicals: $2,478,979,935.14; Lubricants: $2,464,900,979.18; Pipes & Tubular: $2,445,694,656.05; Safety Gear: $2,430,802,251.25; Raw Material: $2,429,499,825.68; Valves & Fittings: $2,402,690,420.62; Drilling Equipment: $2,333,785,392.93",
-    "defect_rate_by_supplier": "Nordic Offshore Supply: 0.74%; Brazilian Energy Partners: 0.74%; Alberta Field Services: 0.74%; Texas Oilfield Supplies: 0.74%; Middle East Procurement: 0.74%",
+    "defect_rate_by_supplier": "Nordic Offshore Supply: 0.7403%; Brazilian Energy Partners: 0.7402%; Alberta Field Services: 0.7397%; Texas Oilfield Supplies: 0.7395%; Middle East Procurement: 0.7391%",
+    "supplier_with_highest_defect_rate": "Nordic Offshore Supply",
+    "highest_defect_rate": 0.7402712700369913,
+    "supplier_with_lowest_defect_rate": "Australian Mining Supply",
+    "lowest_defect_rate": 0.7308595304417032,
     "supply_chain_health_score": 67.4,
     "on_time_delivery_estimate": 96.07586666666667
   },
@@ -227,182 +235,182 @@
           {
             "ds": "2025-01-01 00:00:00",
             "yhat": 138132.7323798948,
-            "yhat_lower": 58595.07478994885,
-            "yhat_upper": 211553.8202164571
+            "yhat_lower": 66792.90112575195,
+            "yhat_upper": 220386.82451639703
           },
           {
             "ds": "2025-01-02 00:00:00",
             "yhat": 129966.1540650455,
-            "yhat_lower": 49818.90100263105,
-            "yhat_upper": 206368.79246099945
+            "yhat_lower": 54278.68958141884,
+            "yhat_upper": 210709.4194571422
           },
           {
             "ds": "2025-01-03 00:00:00",
             "yhat": 127509.59668768632,
-            "yhat_lower": 48266.719627397826,
-            "yhat_upper": 199658.50759259265
+            "yhat_lower": 46641.704771088975,
+            "yhat_upper": 205190.14724044598
           },
           {
             "ds": "2025-01-04 00:00:00",
             "yhat": 121669.48085325879,
-            "yhat_lower": 48559.14392628687,
-            "yhat_upper": 199417.28487359956
+            "yhat_lower": 46208.43105188622,
+            "yhat_upper": 195073.94845008705
           },
           {
             "ds": "2025-01-05 00:00:00",
             "yhat": 133745.53114666545,
-            "yhat_lower": 51611.764623694435,
-            "yhat_upper": 213694.27512148977
+            "yhat_lower": 59387.827906057304,
+            "yhat_upper": 215946.56643420283
           },
           {
             "ds": "2025-01-06 00:00:00",
             "yhat": 122114.22866184652,
-            "yhat_lower": 44193.63612328976,
-            "yhat_upper": 193920.234474623
+            "yhat_lower": 44845.735173178255,
+            "yhat_upper": 193989.9865855229
           },
           {
             "ds": "2025-01-07 00:00:00",
             "yhat": 123911.93889848764,
-            "yhat_lower": 50649.59122331064,
-            "yhat_upper": 196067.0753488963
+            "yhat_lower": 41140.70461743276,
+            "yhat_upper": 199540.83940676932
           },
           {
             "ds": "2025-01-08 00:00:00",
             "yhat": 125273.23373694025,
-            "yhat_lower": 48011.450382417665,
-            "yhat_upper": 199917.0649966659
+            "yhat_lower": 42665.98699523581,
+            "yhat_upper": 203179.45820730095
           },
           {
             "ds": "2025-01-09 00:00:00",
             "yhat": 119093.00091086383,
-            "yhat_lower": 34827.479781121954,
-            "yhat_upper": 194149.8101370262
+            "yhat_lower": 44665.43441606754,
+            "yhat_upper": 191952.25556502276
           },
           {
             "ds": "2025-01-10 00:00:00",
             "yhat": 118671.14600969973,
-            "yhat_lower": 42949.7264725949,
-            "yhat_upper": 196553.7794936742
+            "yhat_lower": 41349.69719996475,
+            "yhat_upper": 198110.43806911615
           },
           {
             "ds": "2025-01-11 00:00:00",
             "yhat": 114873.42454654092,
-            "yhat_lower": 40468.74942292534,
-            "yhat_upper": 192629.93002891578
+            "yhat_lower": 37029.01947972875,
+            "yhat_upper": 198676.76652360774
           },
           {
             "ds": "2025-01-12 00:00:00",
             "yhat": 128959.31148511186,
-            "yhat_lower": 53052.89126083116,
-            "yhat_upper": 211716.4466999362
+            "yhat_lower": 49001.43278204449,
+            "yhat_upper": 208427.91517736096
           },
           {
             "ds": "2025-01-13 00:00:00",
             "yhat": 119266.32392589978,
-            "yhat_lower": 44735.0673366658,
-            "yhat_upper": 197014.32728462043
+            "yhat_lower": 49909.73740597512,
+            "yhat_upper": 194018.55331840352
           },
           {
             "ds": "2025-01-14 00:00:00",
             "yhat": 122893.9861680595,
-            "yhat_lower": 45615.26410331009,
-            "yhat_upper": 200555.29696857955
+            "yhat_lower": 46781.0552800275,
+            "yhat_upper": 197202.92666280354
           },
           {
             "ds": "2025-01-15 00:00:00",
             "yhat": 125942.93664698693,
-            "yhat_lower": 53167.52999093882,
-            "yhat_upper": 202230.1167562098
+            "yhat_lower": 47811.04617825086,
+            "yhat_upper": 205759.26888370753
           },
           {
             "ds": "2025-01-16 00:00:00",
             "yhat": 121277.7521743677,
-            "yhat_lower": 42799.92585311684,
-            "yhat_upper": 202455.0318393917
+            "yhat_lower": 44395.10666210352,
+            "yhat_upper": 199817.07541261645
           },
           {
             "ds": "2025-01-17 00:00:00",
             "yhat": 122172.2781735324,
-            "yhat_lower": 45581.57475478176,
-            "yhat_upper": 201211.8560992124
+            "yhat_lower": 47427.92869943205,
+            "yhat_upper": 197553.6903391028
           },
           {
             "ds": "2025-01-18 00:00:00",
             "yhat": 119470.98816420314,
-            "yhat_lower": 40167.737925994355,
-            "yhat_upper": 199594.6940967021
+            "yhat_lower": 41590.83806447866,
+            "yhat_upper": 192527.72782701778
           },
           {
             "ds": "2025-01-19 00:00:00",
             "yhat": 134417.26801303777,
-            "yhat_lower": 53566.74861118298,
-            "yhat_upper": 209710.52769343657
+            "yhat_lower": 54865.06090057128,
+            "yhat_upper": 211835.8513729605
           },
           {
             "ds": "2025-01-20 00:00:00",
             "yhat": 125338.03147243104,
-            "yhat_lower": 49260.07061547816,
-            "yhat_upper": 202896.42528909363
+            "yhat_lower": 44122.92368678653,
+            "yhat_upper": 204950.0236228489
           },
           {
             "ds": "2025-01-21 00:00:00",
             "yhat": 129327.84997393054,
-            "yhat_lower": 49621.39707436358,
-            "yhat_upper": 205832.36388836653
+            "yhat_lower": 54569.22521321605,
+            "yhat_upper": 209730.94848508958
           },
           {
             "ds": "2025-01-22 00:00:00",
             "yhat": 132488.09300803413,
-            "yhat_lower": 53615.70681043296,
-            "yhat_upper": 210264.21850829863
+            "yhat_lower": 59864.101244260186,
+            "yhat_upper": 207574.46963611068
           },
           {
             "ds": "2025-01-23 00:00:00",
             "yhat": 127689.65451201802,
-            "yhat_lower": 48083.824959103265,
-            "yhat_upper": 197648.29769566457
+            "yhat_lower": 51903.19478935992,
+            "yhat_upper": 202031.06840747054
           },
           {
             "ds": "2025-01-24 00:00:00",
             "yhat": 128218.0571167739,
-            "yhat_lower": 45221.28464300531,
-            "yhat_upper": 202257.0266847252
+            "yhat_lower": 51192.21612775767,
+            "yhat_upper": 205588.3645564729
           },
           {
             "ds": "2025-01-25 00:00:00",
             "yhat": 124934.4637525164,
-            "yhat_lower": 51020.58605243249,
-            "yhat_upper": 200204.001310017
+            "yhat_lower": 43154.88934201228,
+            "yhat_upper": 201362.23065996185
           },
           {
             "ds": "2025-01-26 00:00:00",
             "yhat": 139103.50130499102,
-            "yhat_lower": 60156.673883327625,
-            "yhat_upper": 216212.30224673456
+            "yhat_lower": 61568.33671961435,
+            "yhat_upper": 213549.70240371244
           },
           {
             "ds": "2025-01-27 00:00:00",
             "yhat": 129077.31472273305,
-            "yhat_lower": 48513.787223235864,
-            "yhat_upper": 205071.092089695
+            "yhat_lower": 53867.57496681167,
+            "yhat_upper": 203586.39106812817
           },
           {
             "ds": "2025-01-28 00:00:00",
             "yhat": 131979.04882452148,
-            "yhat_lower": 58211.099527823615,
-            "yhat_upper": 204688.3979137683
+            "yhat_lower": 52758.67889710302,
+            "yhat_upper": 210910.38593595327
           },
           {
             "ds": "2025-01-29 00:00:00",
             "yhat": 133941.27046685893,
-            "yhat_lower": 58462.97895283697,
-            "yhat_upper": 210795.92471076685
+            "yhat_lower": 56181.24459222441,
+            "yhat_upper": 219839.86248726695
           },
           {
             "ds": "2025-01-30 00:00:00",
             "yhat": 127867.92445665412,
-            "yhat_lower": 50486.40716643433,
-            "yhat_upper": 202393.13398166027
+            "yhat_lower": 46507.9249147749,
+            "yhat_upper": 205053.5459959697
           }
         ]
       },
@@ -420,182 +428,182 @@
             {
               "ds": "2025-01-01 00:00:00",
               "yhat": 53082.24503384025,
-              "yhat_lower": 2055.5934704918095,
-              "yhat_upper": 109319.39999621845
+              "yhat_lower": 2909.4010916301,
+              "yhat_upper": 107675.51364557698
             },
             {
               "ds": "2025-01-02 00:00:00",
               "yhat": 43898.87769377304,
-              "yhat_lower": -9748.733834566847,
-              "yhat_upper": 99428.71017769627
+              "yhat_lower": -12626.414757091274,
+              "yhat_upper": 100439.60101377947
             },
             {
               "ds": "2025-01-03 00:00:00",
               "yhat": 42541.351714786215,
-              "yhat_lower": -12717.457133435862,
-              "yhat_upper": 94281.23044633081
+              "yhat_lower": -19930.626388625555,
+              "yhat_upper": 97611.76866292566
             },
             {
               "ds": "2025-01-04 00:00:00",
               "yhat": 41304.59952913856,
-              "yhat_lower": -12045.947578529504,
-              "yhat_upper": 98754.8567829225
+              "yhat_lower": -19202.284869294937,
+              "yhat_upper": 100448.27241885637
             },
             {
               "ds": "2025-01-05 00:00:00",
               "yhat": 51095.438691746414,
-              "yhat_lower": -2137.457421878434,
-              "yhat_upper": 104433.08968910777
+              "yhat_lower": -4930.422163196869,
+              "yhat_upper": 107722.0298814384
             },
             {
               "ds": "2025-01-06 00:00:00",
               "yhat": 46596.37194613978,
-              "yhat_lower": -5558.071674278262,
-              "yhat_upper": 100584.11447538767
+              "yhat_lower": -8178.52740085153,
+              "yhat_upper": 100752.79746383747
             },
             {
               "ds": "2025-01-07 00:00:00",
               "yhat": 40495.06619630347,
-              "yhat_lower": -17716.946663034305,
-              "yhat_upper": 91447.04495409405
+              "yhat_lower": -17696.68238053919,
+              "yhat_upper": 97393.75184910792
             },
             {
               "ds": "2025-01-08 00:00:00",
               "yhat": 48098.31293504567,
-              "yhat_lower": -4565.0358827442415,
-              "yhat_upper": 102517.90390851701
+              "yhat_lower": -7352.541119510923,
+              "yhat_upper": 100883.22227650874
             },
             {
               "ds": "2025-01-09 00:00:00",
               "yhat": 39497.059163586135,
-              "yhat_lower": -20643.109856860217,
-              "yhat_upper": 93361.48578689455
+              "yhat_lower": -17626.855024884113,
+              "yhat_upper": 102055.78364628449
             },
             {
               "ds": "2025-01-10 00:00:00",
               "yhat": 38722.55289129009,
-              "yhat_lower": -16404.850283063268,
-              "yhat_upper": 92554.24932617758
+              "yhat_lower": -18587.993904412764,
+              "yhat_upper": 95653.19832002543
             },
             {
               "ds": "2025-01-11 00:00:00",
               "yhat": 38056.00704008542,
-              "yhat_lower": -16318.425972127678,
-              "yhat_upper": 91220.57698572536
+              "yhat_lower": -18814.376450865944,
+              "yhat_upper": 92010.17713535237
             },
             {
               "ds": "2025-01-12 00:00:00",
               "yhat": 48391.36324479404,
-              "yhat_lower": -9967.618113597082,
-              "yhat_upper": 105688.61977176029
+              "yhat_lower": -10120.873492169836,
+              "yhat_upper": 103523.76634198877
             },
             {
               "ds": "2025-01-13 00:00:00",
               "yhat": 44399.38608921762,
-              "yhat_lower": -11970.793307968663,
-              "yhat_upper": 97169.1027862302
+              "yhat_lower": -9639.671287320207,
+              "yhat_upper": 99169.29110136595
             },
             {
               "ds": "2025-01-14 00:00:00",
               "yhat": 38757.402841190386,
-              "yhat_lower": -17988.26455237561,
-              "yhat_upper": 87968.88921958848
+              "yhat_lower": -19622.994993209013,
+              "yhat_upper": 96858.56808088806
             },
             {
               "ds": "2025-01-15 00:00:00",
               "yhat": 46763.4851336865,
-              "yhat_lower": -9035.278955636168,
-              "yhat_upper": 101379.1666083457
+              "yhat_lower": -7655.899497705342,
+              "yhat_upper": 100042.72867043046
             },
             {
               "ds": "2025-01-16 00:00:00",
               "yhat": 38501.65657548346,
-              "yhat_lower": -23891.704607589203,
-              "yhat_upper": 95046.76618170255
+              "yhat_lower": -17931.406961088025,
+              "yhat_upper": 94059.1803404849
             },
             {
               "ds": "2025-01-17 00:00:00",
               "yhat": 37998.16650100997,
-              "yhat_lower": -18176.279684974263,
-              "yhat_upper": 92209.09555142968
+              "yhat_lower": -17719.77965995412,
+              "yhat_upper": 90170.48583912078
             },
             {
               "ds": "2025-01-18 00:00:00",
               "yhat": 37531.23107370493,
-              "yhat_lower": -16940.202665494475,
-              "yhat_upper": 99370.86297590125
+              "yhat_lower": -17278.080032211143,
+              "yhat_upper": 87512.39097818777
             },
             {
               "ds": "2025-01-19 00:00:00",
               "yhat": 47993.821949027675,
-              "yhat_lower": -8120.614921913979,
-              "yhat_upper": 106864.955877467
+              "yhat_lower": -9732.092892430148,
+              "yhat_upper": 97254.953887713
             },
             {
               "ds": "2025-01-20 00:00:00",
               "yhat": 44057.733105923995,
-              "yhat_lower": -8989.880069197503,
-              "yhat_upper": 99221.21546414621
+              "yhat_lower": -12043.998308073908,
+              "yhat_upper": 100008.67152732026
             },
             {
               "ds": "2025-01-21 00:00:00",
               "yhat": 38403.2423174696,
-              "yhat_lower": -19053.55494796954,
-              "yhat_upper": 90821.18658993431
+              "yhat_lower": -16308.321658828956,
+              "yhat_upper": 96720.32914640006
             },
             {
               "ds": "2025-01-22 00:00:00",
               "yhat": 46333.16641673916,
-              "yhat_lower": -6909.9799826882845,
-              "yhat_upper": 101833.81965715883
+              "yhat_lower": -12884.53283955944,
+              "yhat_upper": 100799.04755001831
             },
             {
               "ds": "2025-01-23 00:00:00",
               "yhat": 37937.89826484927,
-              "yhat_lower": -19390.20120711172,
-              "yhat_upper": 92016.33348612337
+              "yhat_lower": -14549.685645332047,
+              "yhat_upper": 91421.20702216262
             },
             {
               "ds": "2025-01-24 00:00:00",
               "yhat": 37251.4706649024,
-              "yhat_lower": -18788.514948632823,
-              "yhat_upper": 93616.84501853603
+              "yhat_lower": -21776.27134657032,
+              "yhat_upper": 95258.73402355151
             },
             {
               "ds": "2025-01-25 00:00:00",
               "yhat": 36561.054439097396,
-              "yhat_lower": -22588.570311580905,
-              "yhat_upper": 93925.80447912465
+              "yhat_lower": -20666.65578367749,
+              "yhat_upper": 91315.10615717716
             },
             {
               "ds": "2025-01-26 00:00:00",
               "yhat": 46769.47768440171,
-              "yhat_lower": -9016.633698257334,
-              "yhat_upper": 102099.36121768427
+              "yhat_lower": -5792.516487210516,
+              "yhat_upper": 102812.4214516803
             },
             {
               "ds": "2025-01-27 00:00:00",
               "yhat": 42559.0042453294,
-              "yhat_lower": -12219.81244183308,
-              "yhat_upper": 100340.9230915212
+              "yhat_lower": -16204.199370692246,
+              "yhat_upper": 96183.82806988563
             },
             {
               "ds": "2025-01-28 00:00:00",
               "yhat": 36620.69572935319,
-              "yhat_lower": -21414.477073669903,
-              "yhat_upper": 94887.63988783964
+              "yhat_lower": -19339.576039719504,
+              "yhat_upper": 95534.57761570119
             },
             {
               "ds": "2025-01-29 00:00:00",
               "yhat": 44268.16428443976,
-              "yhat_lower": -10937.101072283333,
-              "yhat_upper": 100873.40442466362
+              "yhat_lower": -12753.936823223032,
+              "yhat_upper": 98752.1012046429
             },
             {
               "ds": "2025-01-30 00:00:00",
               "yhat": 35602.312109473154,
-              "yhat_lower": -20693.681999171575,
-              "yhat_upper": 92639.2862659671
+              "yhat_lower": -23308.011236385104,
+              "yhat_upper": 90684.11411889788
             }
           ]
         }

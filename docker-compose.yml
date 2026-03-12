@@ -37,7 +37,7 @@ services:
       - "5433:5432"   # Host:Container (5433 to avoid local conflict)
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Pg@3039
+      POSTGRES_PASSWORD: your_password_here
       POSTGRES_DB: supplychain
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -97,7 +97,7 @@ services:
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=Pg@3039
+      - POSTGRES_PASSWORD=your_password_here
       - POSTGRES_DB=supplychain
       - POSTGRES_TABLE=supply_chain_data
       - LOG_LEVEL=INFO
